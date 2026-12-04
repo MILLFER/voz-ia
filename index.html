@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="es" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuberu Voz IA: agente de voz con IA para atender las llamadas de tu negocio</title>
+<meta name="description" content="Un agente telefónico en castellano que atiende todas las llamadas, crea reservas y citas en tu software y pasa a tu equipo lo que necesita criterio. Servidores en España.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nuberu Voz IA: agente de voz con IA para tu centralita">
+<meta property="og:description" content="Atiende todas las llamadas a la vez y crea la reserva o la cita en tu software de gestión.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f2ec">
+<!-- <link rel="canonical" href="https://[dominio de Nuberu]/voz-ia/"> : cuando se conozca la URL definitiva -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Tomorrow:wght@500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<!-- Nuberu's own colours (start.mjs brand) and its own faces, Tomorrow for headlines and DM Sans for text,
+     in place of the dealt Geist: they are the brand's (the client's own type wins over the deal). -->
+<style>
+:root {
+  --p-bg: #f4f2ec; --p-surface: #ffffff; --p-ink: #1c2b3a; --p-muted: #5f5f61;
+  --p-accent: #3a4a5e; --p-accent-ink: #f4f2ec; --p-action: #1c2b3a; --p-action-ink: #f4f2ec;
+  --p-inv-bg: #1c2b3a; --p-inv-surface: #26374a; --p-inv-ink: #f4f2ec; --p-inv-muted: #b4bec9;
+  --p-inv-accent: #dfecc6; --p-inv-accent-ink: #1c2b3a; --p-inv-action: #dfecc6; --p-inv-action-ink: #1c2b3a;
+  --font-display: "Tomorrow", system-ui, sans-serif;
+  --font-text: "DM Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.035em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/voice/fragment.css">
+<link rel="stylesheet" href="assets/layout/demo.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="scene.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+<!-- page CSS: inside the visuals only (the hero's console, the app frame, the tab screens, the simulator) -->
+<style>
+  .d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
+  .d-note__line:first-of-type { border-top: 0; }
+  .d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e7f1d8; color: #485c11; font-style: normal; font-size: 13px; font-weight: 600; }
+  .d-note__line i.warn { background: #fdf0dc; color: #8a5300; }
+  .d-note__line b { font-weight: 500; color: #16181a; }
+  .hero__proof { font-size: var(--t-small); color: var(--muted); }
+  /* the client's spacing: every section as tall as its content, one even gap between them */
+  html main > section.section:not(.hero) { height: auto; min-height: 0; padding: clamp(32px, 2.5vw + 16px, 56px) 0; }
+  main > section.section .section-head { margin-bottom: clamp(24px, 1.5vw + 12px, 40px); }
+  main > section.section > .wrap { height: auto; }
+  footer.closing { height: auto; min-height: 0; padding: var(--s-8) 0 var(--s-6); }
+  footer.closing > .wrap { height: auto; display: block; }
+  #llamada .app { flex: none; height: min(600px, 68vh); }
+  @media (max-width: 639px) { #llamada .app { height: 460px; } }
+  /* the report form under the simulator: four fields in a row, the consent and the button on one line */
+  .form.sim__lead { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); max-width: none; }
+  .form.sim__lead > * { grid-column: 1 / -1; margin: 0; }
+  .form.sim__lead { gap: var(--s-4); }
+  /* the questions: two by two, each in a clear bubble */
+  .faq.faq--cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+  .faq.faq--cards > .faq__item { padding: var(--s-6); border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: transparent; }
+  .faq.faq--cards > .faq__item:first-child { padding-top: var(--s-6); }
+  @media (max-width: 639px) { .faq.faq--cards { grid-template-columns: minmax(0, 1fr); } .faq.faq--cards > .faq__item, .faq.faq--cards > .faq__item:first-child { padding: var(--s-5); } }
+  header.nav .nav__actions .btn .play { width: 14px; height: 14px; margin-right: 8px; fill: currentColor; }
+  /* the call toast: says the demo number is coming when a call button has none and no note beside it */
+  .toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 12px; z-index: 60; max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 12px; background: #1c2b3a; color: #f4f2ec; font-size: 14px; box-shadow: 0 12px 30px -12px rgb(28 43 58 / .6); opacity: 0; transition: opacity .25s ease, translate .25s ease; pointer-events: none; }
+  .toast.is-on { opacity: 1; translate: -50% 0; }
+  .sim__lead-title { margin: 0; font: var(--display-weight) clamp(22px, 1vw + 14px, 28px)/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+  .sim__lead-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .sim__lead-end { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
+  .sim__lead-end .check { max-width: 560px; }
+  .sim__lead .form__status:empty { display: none; }
+  .sim__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 1023px) { .sim__lead-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .sim__lead-fields { grid-template-columns: minmax(0, 1fr); } .sim__lead-end .btn { width: 100%; justify-content: center; } }
+  /* a section heading set as a title line and, under it, its grey line (#simulador, #puesta, #caso) */
+  :is(#simulador, #puesta, #caso, #preguntas) .section-head { max-width: none; }
+  :is(#simulador, #puesta, #caso, #preguntas) .section-head h2 > .muted { display: block; }
+  .case__stat { display: flex; align-items: baseline; gap: var(--s-3); margin: 0; }
+  .case__stat b { font: var(--display-weight) clamp(40px, 3vw + 16px, 56px)/1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .case__stat span { color: var(--muted); }
+  #caso .demo-note { margin-top: var(--s-4); }
+  /* the real call's play button, hung under the diagram's Voz IA node */
+  .dg-play {
+    position: absolute; left: 50%; top: calc(100% + 14px); translate: -50% 0; z-index: 3; pointer-events: auto;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer;
+    padding: 9px 16px; border: 0; border-radius: 99px; background: #1c2b3a; color: #f4f2ec;
+    font: 500 14px/1 var(--font-text); box-shadow: 0 10px 24px -10px rgb(28 43 58 / .6);
+    transition: translate .2s ease, background-color .2s ease;
+  }
+  .dg-play:hover { background: #3a4a5e; translate: -50% -2px; }
+  .dg-play:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+  /* a phone stacks the diagram (call, Voz IA, the three results): the button sits to the left of the node */
+  @media (max-width: 639px) {
+    .dg-play { top: 50%; left: auto; right: calc(100% + 10px); translate: 0 -50%; width: 118px; white-space: normal; text-align: left; line-height: 1.25; padding: 8px 12px; border-radius: 14px; font-size: 12px; }
+    .dg-play:hover { translate: 0 calc(-50% - 2px); }
+  }
+  .dg-play .play { width: 10px; height: 10px; fill: #dfecc6; }
+  /* the footer: the company, the co-funding note, the main site's links */
+  .foot__addr { font-style: normal; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
+  .foot__addr a { color: var(--ink); }
+  .foot__colab h3, .footer__col h3 { margin: 0 0 var(--s-3); }
+  .foot__colab-name { margin: 0 0 var(--s-3); font-weight: 500; }
+  /* the logos on a transparent ground (their white turned to alpha), so they sit on the page's paper */
+  .foot__colab img { display: block; width: 100%; height: auto; }
+  .foot__colab-project { margin: var(--s-4) 0 var(--s-2); font-weight: 500; font-size: var(--t-small); }
+  .foot__colab-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .foot__pay { display: inline-flex; align-items: center; gap: var(--s-2); }
+  .foot__pay img { height: 20px; width: auto; }
+  @media (max-width: 1023px) { .foot__colab { margin-top: var(--s-6); } }
+  /* the header of nuberutec.com: a floating frosted pill, 1100px wide, 32px from the top; it tightens
+     and turns more opaque once the page scrolls (html.nav-scrolled, set in demo.js) */
+  :root { --nav: 128px; }
+  @media (max-width: 1023px) { :root { --nav: 84px; } }
+  header.nav { background: transparent; border-bottom: 0; height: auto; pointer-events: none; }
+  header.nav > .nav__bar {
+    pointer-events: auto; position: relative; box-sizing: border-box; width: min(1100px, calc(100% - 32px)); max-width: none; height: auto;
+    margin: 32px auto 0; padding: 18px 36px; border-radius: 100px; gap: var(--s-6);
+    background: #ffffff80; -webkit-backdrop-filter: blur(32px); backdrop-filter: blur(32px);
+    transition: margin .4s cubic-bezier(.4, 0, .2, 1), padding .4s cubic-bezier(.4, 0, .2, 1), background-color .4s ease, box-shadow .4s ease;
+  }
+  header.nav > .nav__bar::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(-86deg, #fff 0%, transparent 15%, transparent 85%, #fff 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;
+  }
+  header.nav > .nav__bar:hover { background: #ffffffbf; box-shadow: 0 10px 40px #0000001a; }
+  html.nav-scrolled header.nav > .nav__bar { margin-top: 16px; padding: 12px 32px; background: #ffffffe6; box-shadow: 0 8px 32px #00000026; }
+  header.nav .nav__logo .logo { height: 30px; }
+  header.nav .nav__links { justify-content: center; gap: 28px; align-self: center; }
+  header.nav .nav__item { height: auto; }
+  header.nav .nav__link { height: auto; padding: 8px 12px; border-radius: 8px; font-size: 17px; font-weight: 500; color: #000; transition: color .3s ease, background-color .3s ease, translate .3s ease; }
+  header.nav .nav__link::before { display: none; }
+  header.nav .nav__link:hover { color: #3a4a5e; background: linear-gradient(135deg, #e4f0ff99, #e1e3f299); translate: 0 -2px; }
+  header.nav .nav__actions .btn { height: 42px; padding-inline: 18px; border-radius: 12px; background: #3a4a5e; border-color: #3a4a5e; font-size: 16px; box-shadow: 0 4px 12px #3a4a5e33; }
+  header.nav .nav__actions .btn:hover { background: #1f262f; border-color: #1f262f; box-shadow: 0 8px 24px #3a4a5e66; }
+  header.nav .nav__actions .btn::after { display: none; }
+  @media (max-width: 1023px) {
+    header.nav > .nav__bar { margin-top: 12px; padding: 10px 12px 10px 20px; width: calc(100% - 24px); }
+    html.nav-scrolled header.nav > .nav__bar { margin-top: 8px; padding: 8px 10px 8px 18px; }
+    header.nav .nav__logo .logo { height: 22px; }
+    header.nav .nav__toggle { border-radius: 12px; }
+    /* the open sheet fills the screen: the pill drops its blur so the fixed sheet is not held inside it */
+    header.nav.is-open > .nav__bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; }
+    header.nav.is-open .nav__link { color: var(--ink); translate: none; background: none; }
+  }
+  @media (max-width: 479px) {
+    header.nav > .nav__bar { gap: var(--s-2); padding: 8px 8px 8px 16px; }
+    header.nav .nav__logo .logo { height: 19px; }
+    header.nav .nav__actions .btn { height: 38px; padding-inline: 12px; font-size: 14px; }
+    header.nav .nav__toggle { width: 38px; height: 38px; }
+  }
+  /* the client's logo, in the ink */
+  .nav__logo .logo { height: 26px; width: auto; color: var(--ink); }
+  .footer .nav__logo .logo { height: 30px; }
+  @media (max-width: 639px) { .nav__logo .logo { height: 20px; } }
+  @media (max-width: 359px) { header.nav:not(.is-open) .nav__actions { display: none; } header.nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; } }
+
+  /* app-frame (sections-library.md, app-frame): the list of today's calls beside the open call */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* the tab screens and the step panels: one drawn card each, on the lit ground */
+  #puesta .panel { --p-h: 260px; }
+  #puesta .stage > .at-rise { --ax: max(20px, 50% - 150px); --ay: 32px; --fit-max: 300px; }
+  .d-card .d-card__row + .d-note__line { margin-top: 8px; }
+  @media (max-width: 639px) { #puesta .panel { --p-h: 200px; } }
+
+  /* the simulator: its controls on the grid, its result on the inverse ground */
+  .sim { align-items: stretch; }
+  .sim__in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); }
+  .sim__in fieldset { grid-column: 1 / -1; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .sim__in legend { font: 500 var(--t-label)/1.3 var(--font-text); color: var(--ink); margin-bottom: var(--s-2); padding: 0; }
+  .sim__chips { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--s-2); }
+  .sim__chips span { width: 100%; justify-content: center; text-align: center; }
+  @media (max-width: 639px) { .sim__chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sim__chips label { position: relative; }
+  .sim__chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .sim__chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-sm); border: 1px solid var(--line-strong); font-size: var(--t-small); color: var(--ink); background: var(--bg); }
+  .sim__chips input:checked + span { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .sim__chips input:focus-visible + span { outline: 2px solid var(--action); outline-offset: 2px; }
+  .sim__range label { display: flex; justify-content: space-between; gap: var(--s-3); font: 500 var(--t-label)/1.3 var(--font-text); color: var(--ink); }
+  .sim__range output { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .sim__range input { width: 100%; height: 44px; margin: 0; accent-color: var(--p-accent); }
+  .sim__out { border-radius: var(--r-lg); padding: var(--s-5) var(--s-6); display: grid; gap: var(--s-3); align-content: space-between; }
+  .sim__big { font: var(--display-weight) clamp(40px, 3.6vw, 56px)/1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--p-inv-accent); font-variant-numeric: tabular-nums; margin: 0; }
+  .sim__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .sim__tile { background: var(--p-inv-surface); border-radius: var(--r-md); padding: var(--s-4); }
+  .sim__tile p { margin: 0; }
+  .sim__tile .t-stat { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: clamp(24px, 1.2vw + 12px, 32px); white-space: nowrap; }
+  @media (max-width: 1023px) { .sim__out { margin-top: var(--s-6); } }
+  @media (max-width: 639px) { .sim__in { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } .sim__out { padding: var(--s-5); margin-top: var(--s-7); } }
+
+  @media (min-width: 640px) and (max-width: 1023px) { #puesta, #simulador, #caso, #preguntas { --h: 2; } }
+
+  /* the case: the four facts as ruled rows beside the diagram */
+  #caso .panel { --p-h: 440px; }
+  .facts-rows { list-style: none; margin: var(--s-6) 0 0; padding: 0; }
+  .facts-rows li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .facts-rows b { display: block; font-weight: 500; }
+  .facts-rows span { color: var(--ink); font-size: var(--t-body); }
+  @media (max-width: 639px) { #caso .panel { --p-h: 220px; background: var(--p-surface); } #caso .dg-cap:not(.dg-cap--in) .dg-cap__l { color: var(--p-ink); } .facts-rows { margin-top: var(--s-4); } .facts-rows li { padding: var(--s-2) 0; } }
+
+  /* the report: the simulation the visitor sent, beside the form */
+  .form .check { display: flex; gap: var(--s-3); align-items: flex-start; font-size: var(--t-small); line-height: 1.5; }
+  .form .check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--p-accent); }
+  .form__legal { font-size: var(--t-small); color: var(--ink); line-height: 1.5; margin: 0; }
+</style>
+</head>
+<body>
+<!-- type: software (an AI voice agent for phone lines)
+     deal: hero collage, nav nav-centre, close close-type, footer footer-columns, rhythm surface-pairs,
+           buttons arrow, mark ring; ground sand; effect fluted-glass (hero frame; dot-terrain was dealt first,
+           re-dealt with the UI patterns excluded since the frame holds the console)
+     palette: Nuberu's own (start.mjs brand): paper #f4f2ec, navy ink #1c2b3a, slate action, lime on the inverse
+     type: Tomorrow + DM Sans + DM Mono (Nuberu's own faces in place of the dealt geist)
+     moments: the hero scene (scene.js, pinned), line-carries-colour on #simulador (the surface band)
+     order and spacing set by the client: the simulator second, sections as tall as their content -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="#top" aria-label="Nuberu, inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="339 1300 1409 258" aria-hidden="true" class="logo"><g transform="translate(0.000000,3072.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"> <path d="M15153 17670 c-154 -17 -321 -78 -458 -165 -79 -51 -221 -193 -273 -275 -53 -81 -108 -187 -102 -194 3 -2 80 -8 171 -12 l166 -7 30 55 c38 66 121 159 178 198 157 108 382 159 585 134 324 -40 536 -212 629 -509 12 -38 26 -84 32 -101 5 -17 9 -50 9 -73 l0 -43 43 6 c93 15 322 18 377 6 213 -47 328 -102 413 -194 45 -50 95 -141 118 -216 18 -61 20 -89 17 -232 l-3 -163 -42 -87 c-81 -171 -204 -263 -433 -325 -44 -12 -170 -17 -645 -23 -324 -4 -598 -8 -607 -9 -16 -1 -18 -14 -18 -131 l0 -130 628 0 c577 0 637 2 733 19 166 31 287 82 405 173 77 59 84 65 158 163 73 96 107 163 146 285 32 100 33 112 33 256 -1 180 -15 249 -80 394 -18 41 -98 167 -119 187 -7 8 -19 22 -26 31 -23 32 -144 129 -205 164 -129 76 -287 120 -485 133 -54 4 -101 12 -106 19 -5 6 -28 47 -52 91 -151 285 -389 471 -715 560 -70 19 -386 29 -502 15z"/> <path d="M8640 17375 c-47 -11 -175 -44 -378 -98 -84 -23 -83 -33 10 -67 77 -28 107 -55 118 -106 5 -22 10 -424 10 -905 l0 -867 23 -14 c28 -19 164 -71 237 -92 93 -26 319 -35 491 -20 149 14 191 23 298 63 116 44 259 171 328 293 23 40 56 116 74 168 30 92 31 101 32 270 0 201 -7 237 -80 388 -61 129 -143 212 -274 276 -84 41 -105 47 -201 56 -124 12 -263 -1 -340 -31 -69 -27 -158 -73 -197 -103 -19 -14 -39 -26 -43 -26 -4 0 -8 187 -8 415 l0 415 -22 -1 c-13 -1 -48 -7 -78 -14z m558 -890 c66 -20 117 -49 166 -94 51 -48 81 -96 119 -194 31 -81 32 -84 31 -252 0 -158 -2 -176 -28 -255 -58 -177 -150 -278 -300 -330 -137 -47 -341 -3 -420 90 l-26 32 0 448 0 448 46 41 c65 57 136 79 260 80 64 1 119 -5 152 -14z"/> <path d="M3445 17351 c-7 -13 22 -41 43 -41 39 -1 147 -66 174 -105 55 -78 58 -124 58 -893 0 -596 -2 -708 -16 -781 -19 -99 -52 -171 -91 -199 -33 -23 -120 -62 -138 -62 -14 0 -41 -28 -34 -35 8 -8 697 -13 709 -5 16 10 5 40 -14 40 -28 0 -124 52 -159 85 -41 39 -70 127 -86 256 -15 115 -15 1359 -1 1359 6 0 138 -129 293 -287 640 -652 1423 -1438 1437 -1443 8 -3 51 -6 95 -5 l80 0 6 850 c6 800 14 1018 37 1048 5 7 12 24 16 39 8 35 82 98 143 122 57 23 73 34 73 52 0 12 -60 14 -354 14 -236 0 -357 -4 -361 -10 -9 -15 14 -40 36 -40 38 0 130 -53 163 -94 51 -62 56 -77 72 -203 11 -90 14 -250 14 -690 0 -503 -2 -573 -15 -573 -8 0 -15 4 -15 8 0 15 -191 212 -520 536 -179 176 -493 488 -697 693 l-373 373 -284 0 c-163 0 -287 -4 -291 -9z"/> <path d="M12195 16725 c-88 -24 -258 -67 -304 -76 -84 -17 -121 -30 -121 -42 0 -7 25 -26 55 -41 30 -16 65 -40 77 -53 l23 -25 0 -536 c0 -612 7 -565 -90 -648 -55 -46 -69 -80 -32 -78 9 0 163 1 342 2 l325 2 0 24 c0 17 -9 27 -32 36 -58 23 -96 59 -125 117 l-28 58 0 355 0 355 29 59 c34 69 94 133 149 160 53 25 144 23 197 -4 46 -24 132 -79 170 -109 45 -37 54 -29 46 47 -3 37 -9 142 -13 235 l-6 167 -41 0 c-185 0 -402 -119 -487 -266 -17 -30 -35 -54 -40 -54 -5 0 -9 70 -9 165 0 186 7 175 -85 150z"/> <path d="M10760 16715 c-145 -26 -222 -60 -348 -153 -239 -177 -338 -501 -252 -829 36 -141 83 -227 175 -318 158 -159 298 -214 545 -215 206 0 320 43 482 182 104 89 229 265 215 302 -10 27 -25 19 -101 -53 -134 -127 -221 -162 -417 -169 -136 -4 -158 0 -285 58 -78 35 -188 140 -222 210 -30 62 -62 193 -62 251 0 87 -53 79 547 79 l534 0 -7 88 c-24 326 -227 536 -552 571 -125 13 -156 13 -252 -4z m238 -142 c106 -50 202 -211 202 -338 l0 -52 -332 -6 c-234 -4 -336 -3 -345 5 -14 11 -12 35 9 133 28 128 134 245 253 276 45 12 172 1 213 -18z"/> <path d="M6665 16690 c-27 -5 -143 -9 -257 -9 -115 -1 -208 -4 -208 -8 0 -16 17 -32 73 -67 47 -30 63 -48 88 -99 l32 -62 2 -445 c3 -501 1 -488 80 -610 52 -81 73 -100 155 -141 81 -41 219 -57 362 -42 131 14 295 86 419 184 20 16 42 29 47 29 6 0 14 -21 18 -47 17 -119 55 -139 279 -149 225 -9 291 11 198 61 -20 11 -54 44 -77 74 l-41 54 -6 601 c-4 331 -7 616 -8 634 l-1 32 -280 0 c-240 0 -280 -2 -280 -15 0 -8 28 -28 62 -45 80 -40 85 -44 110 -99 31 -67 38 -193 31 -599 l-6 -353 -34 -28 c-46 -38 -132 -79 -212 -102 -141 -40 -287 -13 -368 68 -86 86 -83 57 -83 661 l0 532 -22 -1 c-13 -1 -45 -5 -73 -9z"/> <path d="M13490 16690 c-30 -5 -144 -8 -252 -9 -231 -1 -245 -10 -122 -71 50 -25 87 -64 105 -110 10 -27 15 -145 19 -500 6 -502 3 -468 61 -586 32 -63 102 -127 185 -170 l76 -38 166 0 c134 0 177 4 217 18 84 30 247 114 303 156 29 22 57 40 62 40 6 0 10 -14 10 -31 0 -48 29 -98 73 -127 39 -26 44 -27 237 -30 117 -3 205 0 215 5 15 9 13 14 -21 39 -64 46 -111 101 -128 146 -12 36 -15 140 -19 646 -3 332 -9 607 -13 610 -5 4 -125 6 -266 4 -249 -3 -258 -3 -258 -22 0 -13 17 -31 51 -51 63 -39 95 -89 114 -179 12 -59 14 -137 8 -466 l-6 -395 -36 -27 c-137 -105 -326 -147 -466 -103 -79 25 -124 64 -163 144 l-32 67 0 433 c0 239 -3 475 -6 525 -8 104 2 98 -114 82z"/> </g></svg></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#simulador">Simulador</a></div>
+      <div class="nav__item"><a class="nav__link" href="#llamada">Llamadas</a></div>
+      <div class="nav__item"><a class="nav__link" href="#caso">Clientes</a></div>
+      <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#descargar" data-call data-tel=""><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h3l1.4 3.6-1.9 1.2a8 8 0 0 0 4.2 4.2l1.2-1.9 3.6 1.4v3A1.5 1.5 0 0 1 13 14.5 12.5 12.5 0 0 1 1.5 3 1.5 1.5 0 0 1 3 1.5z"/></svg>Llamar a Voz IA</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- SCENE: the one scroll moment, pinned for three screens over the phone photograph (media/movil.webp).
+       One person answers one call while the rest ring out; Voz IA switches on, takes them all at once and
+       every missed call turns into a handled one; at the end, the large button to call or hear the agent.
+       Driven by scene.js; reduced motion shows the end. -->
+  <section class="hero scene" data-enter data-scene aria-labelledby="hero-h">
+    <div class="wrap scene__pin"><div class="grid scene__grid">
+      <div class="scene__text span-5">
+        <h1 id="hero-h">Agente de voz con IA para tu centralita</h1>
+        <p class="hero__lead">Una persona atiende una llamada a la vez. Voz IA las atiende todas, las 24 horas, y crea la reserva o la cita en tu software de gestión.</p>
+        <!-- the demo slot: data-tel on every "Llamar a Voz IA" button takes the demo number (+34...).
+             At the end of the scroll these two buttons grow into the large pair (scene.css, .is-end). -->
+        <div class="btn-row scene__cta" id="probar">
+          <a class="btn btn--primary" href="#descargar" data-call data-tel=""><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h3l1.4 3.6-1.9 1.2a8 8 0 0 0 4.2 4.2l1.2-1.9 3.6 1.4v3A1.5 1.5 0 0 1 13 14.5 12.5 12.5 0 0 1 1.5 3 1.5 1.5 0 0 1 3 1.5z"/></svg>Llamar a Voz IA</a>
+          <a class="btn btn--secondary" href="#simulador">Calcula tu beneficio</a>
+        </div>
+        <p class="demo-note" role="status" data-note></p>
+        <div class="count" aria-hidden="true">
+          <p><b data-ok>1</b><span data-ok-l>atendida</span></p>
+          <p class="count__miss"><b data-miss>0</b><span>sin respuesta</span></p>
+        </div>
+      </div>
+      <div class="scene__stage span-6 start-7" role="img" aria-label="Un móvil con una llamada en curso mientras alrededor suenan doce llamadas que se pierden; Voz IA se activa, atiende seis a la vez y cada llamada perdida pasa a atendida y gestionada">
+        <div class="ph" aria-hidden="true">
+          <img src="media/movil.webp" srcset="media/movil-460.webp 460w, media/movil.webp 689w" sizes="(max-width: 1023px) 50vw, 360px" width="689" height="1350" alt="">
+          <div class="ph__screen">
+            <div class="ph__a">
+              <div class="ph__status"><span>08:14</span><span class="ph__dots"><i></i><i></i><i></i></span></div>
+              <p class="ph__label">En llamada</p>
+              <p class="ph__who">Cliente habitual</p>
+              <p class="ph__time" data-time-a>02:14</p>
+              <div class="ph__holds">
+                <p data-hold><i></i>Cliente nuevo<small>En espera</small></p>
+                <p data-hold><i></i>Cliente habitual<small>En espera</small></p>
+                <p data-hold><i></i>Cliente nuevo<small>En espera</small></p>
+              </div>
+              <p class="ph__busy" data-busy></p>
+            </div>
+            <div class="ph__on"><span class="ph__ring"></span><p>Voz IA<small>activada</small></p></div>
+            <div class="ph__b">
+              <div class="ph__status"><span>08:21</span><span class="ph__dots"><i></i><i></i><i></i></span></div>
+              <p class="ph__head"><span class="ph__mini"></span>Voz IA<small data-live>6 llamadas a la vez</small></p>
+              <ul class="ph__calls">
+                <li><span>Cliente habitual<small>Pedir una cita</small></span><em data-bars></em></li>
+                <li><span>Cliente nuevo<small>Hacer una reserva</small></span><em data-bars></em></li>
+                <li><span>Cliente habitual<small>Cambiar la hora</small></span><em data-bars></em></li>
+                <li><span>Cliente nuevo<small>Consultar el horario</small></span><em data-bars></em></li>
+                <li><span>Cliente habitual<small>Anular una cita</small></span><em data-bars></em></li>
+                <li><span>Cliente nuevo<small>Hablar con una persona</small></span><em data-bars></em></li>
+              </ul>
+              <p class="ph__sum" data-sum>13 de 13 atendidas · 0 perdidas</p>
+            </div>
+          </div>
+        </div>
+        <div class="nts" aria-hidden="true">
+          <div class="nt" style="--x:9%;--y:9%;--mx:14.5%;--my:8%"><i></i><p>Cliente nuevo<small data-a="08:02" data-b="Cita el jueves, 10:30"></small></p></div>
+          <div class="nt" style="--x:91%;--y:13%;--mx:85.5%;--my:20%"><i></i><p>Cliente habitual<small data-a="08:03" data-b="Reserva anulada"></small></p></div>
+          <div class="nt" style="--x:15%;--y:25%;--mx:14.5%;--my:32%"><i></i><p>Cliente habitual<small data-a="08:05" data-b="Cita cambiada a las 18:00"></small></p></div>
+          <div class="nt" style="--x:85%;--y:29%;--mx:85.5%;--my:44%"><i></i><p>Cliente nuevo<small data-a="08:06" data-b="Reserva para mañana"></small></p></div>
+          <div class="nt" style="--x:7%;--y:41%;--mx:14.5%;--my:56%"><i></i><p>Cliente habitual<small data-a="08:08" data-b="Consulta resuelta"></small></p></div>
+          <div class="nt" style="--x:93%;--y:45%;--mx:85.5%;--my:68%"><i></i><p>Cliente nuevo<small data-a="08:09" data-b="Pasada a tu equipo"></small></p></div>
+          <div class="nt" style="--x:16%;--y:57%;--mx:14.5%;--my:80%"><i></i><p>Cliente habitual<small data-a="08:11" data-b="Reserva creada, 09:40"></small></p></div>
+          <div class="nt" style="--x:84%;--y:61%;--mx:85.5%;--my:92%"><i></i><p>Cliente nuevo<small data-a="08:12" data-b="Primera cita, lunes 9:00"></small></p></div>
+          <div class="nt nt--wide" style="--x:8%;--y:73%"><i></i><p>Cliente habitual<small data-a="08:14" data-b="Reserva confirmada"></small></p></div>
+          <div class="nt nt--wide" style="--x:92%;--y:77%"><i></i><p>Cliente nuevo<small data-a="08:16" data-b="Horario consultado"></small></p></div>
+          <div class="nt nt--wide" style="--x:15%;--y:89%"><i></i><p>Cliente habitual<small data-a="08:17" data-b="Reserva para el viernes"></small></p></div>
+          <div class="nt nt--wide" style="--x:85%;--y:92%"><i></i><p>Cliente nuevo<small data-a="08:19" data-b="Cita creada, 17:15"></small></p></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- SIMULATOR on the surface band: line-carries-colour clears it from the page ground -->
+  <section class="section ground-surface" id="simulador" style="--hm: 2" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="sim-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sim-h">Simulador de beneficio de Voz IA. <span class="muted">Lo que ahorras en atención y lo que ganas con las llamadas que hoy se pierden.</span></h2>
+      </div>
+      <div class="grid sim">
+        <div class="sim__in span-7" id="sim-form" role="group" aria-label="Datos de tu negocio">
+          <fieldset>
+            <legend>Sector</legend>
+            <div class="sim__chips" style="--n: 3">
+              <label><input type="radio" name="sector" value="taxi" checked><span>Radiotaxi</span></label>
+              <label><input type="radio" name="sector" value="sanit"><span>Transporte sanitario</span></label>
+              <label><input type="radio" name="sector" value="hosp"><span>Hospital/Clínica</span></label>
+              <label><input type="radio" name="sector" value="taller"><span>Taller/Desguace</span></label>
+              <label><input type="radio" name="sector" value="seguro"><span>Aseguradora</span></label>
+              <label><input type="radio" name="sector" value="otro"><span>Otro</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Quién coge hoy el teléfono (coste empresa al mes)</legend>
+            <div class="sim__chips">
+              <label><input type="radio" name="model" value="1900" checked><span>Teleoperador, 1.900 €</span></label>
+              <label><input type="radio" name="model" value="2200"><span>Recepción, 2.200 €</span></label>
+              <label><input type="radio" name="model" value="2800"><span>Personal técnico, 2.800 €</span></label>
+            </div>
+          </fieldset>
+          <div class="sim__range"><label for="r-calls">Llamadas al mes <output for="r-calls" id="o-calls">40.000</output></label><input id="r-calls" name="calls" type="range" min="500" max="200000" step="500" value="40000"></div>
+          <div class="sim__range"><label for="r-staff">Personas al teléfono <output for="r-staff" id="o-staff">6</output></label><input id="r-staff" name="staff" type="range" min="1" max="60" step="1" value="6"></div>
+          <div class="sim__range"><label for="r-lost">Llamadas que se pierden <output for="r-lost" id="o-lost">8 %</output></label><input id="r-lost" name="lost" type="range" min="0" max="50" step="1" value="8"></div>
+          <div class="sim__range"><label for="r-phone">Jornada al teléfono <output for="r-phone" id="o-phone">80 %</output></label><input id="r-phone" name="phone" type="range" min="10" max="100" step="5" value="80"></div>
+          <div class="sim__range"><label for="r-ia">Llamadas que resuelve la IA <output for="r-ia" id="o-ia">65 %</output></label><input id="r-ia" name="ia" type="range" min="30" max="90" step="5" value="65"></div>
+          <div class="sim__range"><label for="r-ticket">Ticket medio por cita o servicio <output for="r-ticket" id="o-ticket">15 €</output></label><input id="r-ticket" name="ticket" type="range" min="5" max="500" step="5" value="15"></div>
+        </div>
+        <div class="sim__out ground-inverse span-5" aria-live="polite">
+          <div>
+            <p class="t-small muted">Beneficio estimado al año</p>
+            <p class="sim__big" id="o-total">647.100 €</p>
+            <p class="t-small muted">Ahorro en atención más los ingresos de las llamadas que hoy se pierden.</p>
+          </div>
+          <div class="sim__tiles">
+            <div class="sim__tile"><p class="t-small muted">Ahorro en atención al año</p><p class="t-stat" id="o-save">71.100 €</p><p class="t-small muted" id="o-range">Entre 54.700 € y 87.600 €</p></div>
+            <div class="sim__tile"><p class="t-small muted">Ingresos recuperados al año</p><p class="t-stat" id="o-rev">576.000 €</p></div>
+            <div class="sim__tile"><p class="t-small muted">Llamadas recuperadas al mes</p><p class="t-stat" id="o-rec">3.200</p></div>
+            <div class="sim__tile"><p class="t-small muted">Puestos liberados</p><p class="t-stat" id="o-fte">3,1</p></div>
+          </div>
+          <p class="t-small muted">Cifras orientativas.</p>
+        </div>
+      </div>
+      <!-- THE REPORT FORM, under the simulator: report.js opens the downloadable report (informe.html) with these
+           figures, and the form posts the lead to data-endpoint (enviar-informe.php emails it to info@nuberutec.com) -->
+      <form class="form sim__lead" id="descargar" method="post" action="enviar-informe.php" data-endpoint="enviar-informe.php" data-report
+            data-sent="Tu informe está listo en la pestaña nueva. Te escribimos en menos de 24 h laborables."
+            data-failed="Tu informe está listo en la pestaña nueva, pero no hemos podido recibir tus datos. Escríbenos a info@nuberutec.com."
+            data-fix="Revisa los campos marcados." novalidate>
+        <h3 class="sim__lead-title">Descarga tu informe con estas cifras</h3>
+        <div class="sim__lead-fields">
+          <div class="field"><label for="f-name">Nombre</label>
+            <input id="f-name" name="nombre" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Escribe tu nombre.</p></div>
+          <div class="field"><label for="f-tel">Teléfono (opcional)</label>
+            <input id="f-tel" name="telefono" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Escribe un email con @, como nombre@empresa.es.</p></div>
+          <div class="field"><label for="f-company">Empresa</label>
+            <input id="f-company" name="empresa" type="text" autocomplete="organization" required aria-describedby="f-company-err">
+            <p class="field__error" id="f-company-err" hidden>Escribe el nombre de tu empresa.</p></div>
+        </div>
+        <input type="hidden" name="simulacion" id="f-sim" value="">
+        <!-- a field people never see: a bot that fills it is ignored by enviar-informe.php -->
+        <div class="sim__trap" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+        <div class="sim__lead-end">
+          <label class="check"><input type="checkbox" name="novedades" value="si">Quiero recibir por email novedades y casos de Nuberu. Puedo darme de baja cuando quiera.</label>
+          <button class="btn btn--primary" type="submit">Descargar mi informe</button>
+        </div>
+        <p class="form__status" role="status" data-form-status></p>
+        <p class="form__legal">Nuberutec S.L. usará tus datos para preparar tu informe y tu propuesta y contactarte sobre ellos, a petición tuya. Más información y tus derechos en la <a class="link" href="https://nuberutec.com/privacy-policy">política de privacidad</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- APP-FRAME: the product big. The real call audio and its transcript (the developer's file) go into this
+       section later as a player above the window; until then the window shows the call as text. -->
+  <section class="section" id="llamada" aria-labelledby="llamada-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="llamada-h">La consola de llamadas de Voz IA</h2>
+      </div>
+      <div class="ui app fill" role="img" aria-label="La lista de llamadas de hoy junto a la transcripción de una cita creada en la agenda" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Entrando" data-work="Atendiendo" data-done="Resuelta">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Voz IA <i>/</i> <b>Llamadas</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Buscar</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Hoy<em>318</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Resueltas<em>264</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>A tu equipo<em>54</em></span>
+                <span class="ui-win__label">Líneas</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Centralita</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Noche</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Llamante</span><span>Motivo</span><span>Estado</span><span>Hora</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">CH</span><span class="ui-win__who">Cliente habitual</span><span class="ui-win__sub">Cita para el jueves</span><span class="ui-win__st" data-st>Entrando</span><span class="ui-win__age">14:58</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">CN</span><span class="ui-win__who">Cliente nuevo</span><span class="ui-win__sub">Reserva para dos, viernes</span><span class="ui-win__st" data-st>Entrando</span><span class="ui-win__age">14:56</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CN</span><span class="ui-win__who">Cliente nuevo</span><span class="ui-win__sub">¿A qué hora abrís?</span><span class="ui-win__st is-done" data-st>Resuelta</span><span class="ui-win__age">14:51</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">CH</span><span class="ui-win__who">Cliente habitual</span><span class="ui-win__sub">Queja por un cobro</span><span class="ui-win__st is-you" data-st>A tu equipo</span><span class="ui-win__age">14:47</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CH</span><span class="ui-win__who">Cliente habitual</span><span class="ui-win__sub">Anular la cita de mañana</span><span class="ui-win__st is-done" data-st>Resuelta</span><span class="ui-win__age">14:40</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">CN</span><span class="ui-win__who">Cliente nuevo</span><span class="ui-win__sub">Cambiar la hora de la reserva</span><span class="ui-win__st is-done" data-st>Resuelta</span><span class="ui-win__age">14:33</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">CH</span><span class="ui-win__who">Cliente habitual</span><span class="ui-win__sub">Confirmar una cita</span><span class="ui-win__st is-done" data-st>Resuelta</span><span class="ui-win__age">14:26</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CH</span><span class="ui-win__who">Cliente habitual</span><span class="ui-win__sub">Quiere hablar con una persona</span><span class="ui-win__st is-you" data-st>A tu equipo</span><span class="ui-win__age">14:19</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">CN</span><span class="ui-win__who">Cliente nuevo</span><span class="ui-win__sub">Primera cita</span><span class="ui-win__st is-done" data-st>Resuelta</span><span class="ui-win__age">14:12</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CH</span><span class="ui-win__who">Cliente habitual</span><span class="ui-win__sub">Consultar un pedido</span><span class="ui-win__st is-done" data-st>Resuelta</span><span class="ui-win__age">14:05</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-chat" data-ui="chat">
+            <div class="ui-head">
+              <span class="ui-agent" aria-hidden="true"></span>
+              <div class="ui-title">Voz IA</div>
+              <span class="ui-chat__online">En llamada</span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-chat__body">
+              <div class="ui-chat__day">Hoy, 14:58 · 1:12</div>
+              <div class="ui-msg ui-msg--bot">
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col"><span class="ui-chat__answer">Hola, le atiende un asistente de inteligencia artificial. ¿En qué le puedo ayudar?</span></span>
+              </div>
+              <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Quería pedir una cita para el jueves por la mañana.</span></div>
+              <div class="ui-msg ui-msg--bot" data-chat-a>
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col">
+                  <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-chat__answer">Hecho. Tiene cita <b>el jueves a las 10:30</b> y queda anotada en la agenda.</span>
+                  <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Cita creada en la agenda</span></span>
+                </span>
+              </div>
+              <div class="ui-msg ui-msg--me"><span class="ui-msg__text">Perfecto, gracias.</span></div>
+            </div>
+            <div class="ui-chat__input"><span class="ui-chat__ph">Transcripción en directo</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS: three real steps -->
+  <section class="section" id="puesta" style="--hm: 2" aria-labelledby="puesta-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="puesta-h">Puesta en marcha en pocos días. <span class="muted">Disponible en solo 3 pasos.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <span class="step-num">1</span>
+          <h3>Conectamos</h3>
+          <p>Conectamos Voz IA a tu centralita y a tu software de gestión, por API o con una conexión a medida.</p>
+          <div class="panel" role="img" aria-label="La centralita y el software de gestión, conectados">
+            <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
+              <div class="d-card__row"><h5>Conexiones</h5><span class="d-chip">Paso 1</span></div>
+              <div class="d-note__line"><i>✓</i><span><b>Centralita</b>, llamadas entrantes</span></div>
+              <div class="d-note__line"><i>✓</i><span><b>Software de gestión</b> por API</span></div>
+              <div class="d-note__line"><i>✓</i><span>Desvío a tu equipo</span></div>
+            </div></div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">2</span>
+          <h3>Adaptamos</h3>
+          <p>Adaptamos el agente a tus servicios, tus casos habituales y vuestra forma de hablar con los clientes.</p>
+          <div class="panel" role="img" aria-label="Los servicios, los casos y el tono del negocio, incorporados al agente">
+            <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
+              <div class="d-card__row"><h5>Tu negocio</h5><span class="d-chip">Paso 2</span></div>
+              <div class="d-note__line"><i>✓</i><span>Servicios y tarifas</span></div>
+              <div class="d-note__line"><i>✓</i><span>Casos que pasan a una persona</span></div>
+              <div class="d-note__line"><i>✓</i><span>Vuestra forma de hablar</span></div>
+            </div></div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <span class="step-num">3</span>
+          <h3>Desplegamos el tráfico paulatinamente</h3>
+          <p>Empezamos con una parte de las llamadas y subimos cuando los indicadores lo confirman.</p>
+          <div class="panel" role="img" aria-label="El tráfico atendido sube por fases">
+            <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
+              <div class="d-card__row"><h5>Tráfico atendido</h5><span class="d-chip">Paso 3</span></div>
+              <p>Fase 1, una parte de las líneas</p><div class="d-bar" style="--v: 30%; --d-accent: #3a4a5e"><i></i></div>
+              <p style="margin-top:10px">Fase 2, cuando los datos acompañan</p><div class="d-bar" style="--v: 70%; --d-accent: #485c11"><i></i></div>
+            </div></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE CASE: CETAF, with the facts that make it safe to run. The quote from CETAF (name and role) goes here when it arrives. -->
+  <section class="section" id="caso" aria-labelledby="caso-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="caso-h">Caso real. <span class="muted">Escucha una llamada real en una central de Radiotaxi.</span></h2>
+      </div>
+      <!-- the stat and the diagram start on one line, under the heading -->
+      <div class="grid grid--top">
+        <div class="span-5">
+          <p class="case__stat"><b>150.000</b><span>llamadas atendidas al mes</span></p>
+          <ul class="facts-rows">
+            <li><b>Infraestructura propia</b><span>Servidores en España; la información no sale de Europa.</span></li>
+            <li><b>RGPD y Reglamento de IA</b><span>El agente se presenta como IA y firmamos el encargo de tratamiento.</span></li>
+            <li><b>Voz nativa en castellano</b><span>Sin acento de traducción.</span></li>
+            <li><b>Siempre con salida a una persona</b><span>Pasa a tu equipo lo que no debe resolver.</span></li>
+          </ul>
+          <p class="demo-note" role="status" data-note></p>
+        </div>
+        <!-- data-case-call: the real call recording's file (CETAF), once it is cleared for the web; demo.js puts its
+             play button on the diagram's Voz IA node -->
+        <div class="panel span-6 start-7" data-case-call="media/cetaf-llamada.mp3">
+            <div class="dg" data-diagram data-dg-still><script type="application/json">{"layout": "lanes", "size": "card", "ground": "none", "alt": "Una llamada entrante llega a Voz IA, que crea, cancela o consulta la reserva en el sistema de despacho de la central.", "input": {"label": "Llamada", "icon": "ui:phone", "sub": "Centralita"}, "core": {"label": "Voz IA", "icon": "ui:bot"}, "lanes": [{"label": "Creada", "icon": "ui:check", "done": true, "sub": "Reserva"}, {"label": "Anulada", "icon": "ui:x", "done": true, "sub": "Reserva"}, {"label": "Consultada", "icon": "ui:search", "done": true, "sub": "Estado"}]}</script></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ: every answer open -->
+  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="preguntas-h">Preguntas sobre Voz IA. <span class="muted">Lo que más nos preguntan antes de empezar.</span></h2>
+      </div>
+      <div class="faq faq--cards">
+          <div class="faq__item"><h3>¿El cliente sabe que habla con una IA?</h3><p>Sí. El agente se presenta como inteligencia artificial al empezar la llamada, como pide el Reglamento europeo de IA.</p></div>
+          <div class="faq__item"><h3>¿Qué pasa si no sabe resolver algo?</h3><p>Pasa la llamada a tu equipo con el contexto de lo hablado. También cuando el cliente pide hablar con una persona.</p></div>
+          <div class="faq__item"><h3>¿Dónde se guardan los datos?</h3><p>En servidores propios en España, y la información no sale de Europa. Firmamos contigo el encargo de tratamiento.</p></div>
+          <div class="faq__item"><h3>¿Cuánto cuesta?</h3><p>Depende del volumen de llamadas. Te lo detallamos en la propuesta, junto al informe.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing" id="contact">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top" aria-label="Nuberu, inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="339 1300 1409 258" aria-hidden="true" class="logo"><g transform="translate(0.000000,3072.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"> <path d="M15153 17670 c-154 -17 -321 -78 -458 -165 -79 -51 -221 -193 -273 -275 -53 -81 -108 -187 -102 -194 3 -2 80 -8 171 -12 l166 -7 30 55 c38 66 121 159 178 198 157 108 382 159 585 134 324 -40 536 -212 629 -509 12 -38 26 -84 32 -101 5 -17 9 -50 9 -73 l0 -43 43 6 c93 15 322 18 377 6 213 -47 328 -102 413 -194 45 -50 95 -141 118 -216 18 -61 20 -89 17 -232 l-3 -163 -42 -87 c-81 -171 -204 -263 -433 -325 -44 -12 -170 -17 -645 -23 -324 -4 -598 -8 -607 -9 -16 -1 -18 -14 -18 -131 l0 -130 628 0 c577 0 637 2 733 19 166 31 287 82 405 173 77 59 84 65 158 163 73 96 107 163 146 285 32 100 33 112 33 256 -1 180 -15 249 -80 394 -18 41 -98 167 -119 187 -7 8 -19 22 -26 31 -23 32 -144 129 -205 164 -129 76 -287 120 -485 133 -54 4 -101 12 -106 19 -5 6 -28 47 -52 91 -151 285 -389 471 -715 560 -70 19 -386 29 -502 15z"/> <path d="M8640 17375 c-47 -11 -175 -44 -378 -98 -84 -23 -83 -33 10 -67 77 -28 107 -55 118 -106 5 -22 10 -424 10 -905 l0 -867 23 -14 c28 -19 164 -71 237 -92 93 -26 319 -35 491 -20 149 14 191 23 298 63 116 44 259 171 328 293 23 40 56 116 74 168 30 92 31 101 32 270 0 201 -7 237 -80 388 -61 129 -143 212 -274 276 -84 41 -105 47 -201 56 -124 12 -263 -1 -340 -31 -69 -27 -158 -73 -197 -103 -19 -14 -39 -26 -43 -26 -4 0 -8 187 -8 415 l0 415 -22 -1 c-13 -1 -48 -7 -78 -14z m558 -890 c66 -20 117 -49 166 -94 51 -48 81 -96 119 -194 31 -81 32 -84 31 -252 0 -158 -2 -176 -28 -255 -58 -177 -150 -278 -300 -330 -137 -47 -341 -3 -420 90 l-26 32 0 448 0 448 46 41 c65 57 136 79 260 80 64 1 119 -5 152 -14z"/> <path d="M3445 17351 c-7 -13 22 -41 43 -41 39 -1 147 -66 174 -105 55 -78 58 -124 58 -893 0 -596 -2 -708 -16 -781 -19 -99 -52 -171 -91 -199 -33 -23 -120 -62 -138 -62 -14 0 -41 -28 -34 -35 8 -8 697 -13 709 -5 16 10 5 40 -14 40 -28 0 -124 52 -159 85 -41 39 -70 127 -86 256 -15 115 -15 1359 -1 1359 6 0 138 -129 293 -287 640 -652 1423 -1438 1437 -1443 8 -3 51 -6 95 -5 l80 0 6 850 c6 800 14 1018 37 1048 5 7 12 24 16 39 8 35 82 98 143 122 57 23 73 34 73 52 0 12 -60 14 -354 14 -236 0 -357 -4 -361 -10 -9 -15 14 -40 36 -40 38 0 130 -53 163 -94 51 -62 56 -77 72 -203 11 -90 14 -250 14 -690 0 -503 -2 -573 -15 -573 -8 0 -15 4 -15 8 0 15 -191 212 -520 536 -179 176 -493 488 -697 693 l-373 373 -284 0 c-163 0 -287 -4 -291 -9z"/> <path d="M12195 16725 c-88 -24 -258 -67 -304 -76 -84 -17 -121 -30 -121 -42 0 -7 25 -26 55 -41 30 -16 65 -40 77 -53 l23 -25 0 -536 c0 -612 7 -565 -90 -648 -55 -46 -69 -80 -32 -78 9 0 163 1 342 2 l325 2 0 24 c0 17 -9 27 -32 36 -58 23 -96 59 -125 117 l-28 58 0 355 0 355 29 59 c34 69 94 133 149 160 53 25 144 23 197 -4 46 -24 132 -79 170 -109 45 -37 54 -29 46 47 -3 37 -9 142 -13 235 l-6 167 -41 0 c-185 0 -402 -119 -487 -266 -17 -30 -35 -54 -40 -54 -5 0 -9 70 -9 165 0 186 7 175 -85 150z"/> <path d="M10760 16715 c-145 -26 -222 -60 -348 -153 -239 -177 -338 -501 -252 -829 36 -141 83 -227 175 -318 158 -159 298 -214 545 -215 206 0 320 43 482 182 104 89 229 265 215 302 -10 27 -25 19 -101 -53 -134 -127 -221 -162 -417 -169 -136 -4 -158 0 -285 58 -78 35 -188 140 -222 210 -30 62 -62 193 -62 251 0 87 -53 79 547 79 l534 0 -7 88 c-24 326 -227 536 -552 571 -125 13 -156 13 -252 -4z m238 -142 c106 -50 202 -211 202 -338 l0 -52 -332 -6 c-234 -4 -336 -3 -345 5 -14 11 -12 35 9 133 28 128 134 245 253 276 45 12 172 1 213 -18z"/> <path d="M6665 16690 c-27 -5 -143 -9 -257 -9 -115 -1 -208 -4 -208 -8 0 -16 17 -32 73 -67 47 -30 63 -48 88 -99 l32 -62 2 -445 c3 -501 1 -488 80 -610 52 -81 73 -100 155 -141 81 -41 219 -57 362 -42 131 14 295 86 419 184 20 16 42 29 47 29 6 0 14 -21 18 -47 17 -119 55 -139 279 -149 225 -9 291 11 198 61 -20 11 -54 44 -77 74 l-41 54 -6 601 c-4 331 -7 616 -8 634 l-1 32 -280 0 c-240 0 -280 -2 -280 -15 0 -8 28 -28 62 -45 80 -40 85 -44 110 -99 31 -67 38 -193 31 -599 l-6 -353 -34 -28 c-46 -38 -132 -79 -212 -102 -141 -40 -287 -13 -368 68 -86 86 -83 57 -83 661 l0 532 -22 -1 c-13 -1 -45 -5 -73 -9z"/> <path d="M13490 16690 c-30 -5 -144 -8 -252 -9 -231 -1 -245 -10 -122 -71 50 -25 87 -64 105 -110 10 -27 15 -145 19 -500 6 -502 3 -468 61 -586 32 -63 102 -127 185 -170 l76 -38 166 0 c134 0 177 4 217 18 84 30 247 114 303 156 29 22 57 40 62 40 6 0 10 -14 10 -31 0 -48 29 -98 73 -127 39 -26 44 -27 237 -30 117 -3 205 0 215 5 15 9 13 14 -21 39 -64 46 -111 101 -128 146 -12 36 -15 140 -19 646 -3 332 -9 607 -13 610 -5 4 -125 6 -266 4 -249 -3 -258 -3 -258 -22 0 -13 17 -31 51 -51 63 -39 95 -89 114 -179 12 -59 14 -137 8 -466 l-6 -395 -36 -27 c-137 -105 -326 -147 -466 -103 -79 25 -124 64 -163 144 l-32 67 0 433 c0 239 -3 475 -6 525 -8 104 2 98 -114 82z"/> </g></svg></a>
+          <address class="foot__addr">NUBERUTEC SL<br>Calle Menéndez Pelayo, 16<br>33202 Gijón (Asturias)<br>España<br>
+            <a href="mailto:info@nuberutec.com">info@nuberutec.com</a> · <a href="tel:+34627311876">627 311 876</a> · <a href="tel:+34679127183">679 127 183</a></address>
+        </div>
+        <div class="span-4 foot__colab">
+          <h3>Colabora</h3>
+          <p class="foot__colab-name">Gijón Futuro · Impulsa</p>
+          <img src="media/gijon-impulsa.webp" width="1200" height="498" loading="lazy" alt="Gijón Futuro 2024/2027 e Impulsa, con el Ayuntamiento de Gijón/Xixón, CCOO Unión Comarcal de Gijón, FADE y UGT Asturias Gijón">
+          <p class="foot__colab-project">Agentes de IA conversacionales para la transformación digital en sectores estratégicos</p>
+          <p class="foot__colab-note">Proyecto desarrollado por Nuberutec S.L. cofinanciado por el Ayuntamiento de Gijón a través de Gijón Impulsa en el marco del programa de Incentivos Impulsa - Subvenciones al Emprendimiento e Innovación, Línea I Aceleración de Proyectos.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Navegación</h3><ul>
+          <li><a href="#simulador">Simulador</a></li><li><a href="#llamada">Llamadas</a></li><li><a href="#puesta">Puesta en marcha</a></li>
+          <li><a href="#caso">Caso real</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul>
+          <li><a href="https://nuberutec.com/legal">Información de la empresa</a></li>
+          <li><a href="https://nuberutec.com/privacy-policy">Política de privacidad</a></li>
+          <li><a href="https://nuberutec.com/privacy-policy-whatsapp">Privacidad — WhatsApp</a></li>
+          <li><a href="https://nuberutec.com/privacy-policy-instagram">Privacidad — Instagram</a></li>
+          <li><a href="https://nuberutec.com/AVISO_LEGAL-NUBERUTEC.pdf" target="_blank" rel="noopener">Aviso legal</a></li>
+          <li><a href="https://nuberutec.com/T%C3%89RMINOS_Y_CONDICIONES_DE_CONTRATACI%C3%93N_%28SUSCRIPCIONES%29%E2%80%94NUBERUTEC_SL.pdf" target="_blank" rel="noopener">Términos/Condiciones</a></li>
+          <li><a href="https://nuberutec.com/login">Acceder</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Nuberutec S.L.</span>
+        <span class="foot__pay">Pago seguro con tarjeta (pasarela cifrada): <img src="media/pay/visa.svg" alt="Visa" width="40" height="13"> <img src="media/pay/mastercard.svg" alt="Mastercard" width="32" height="25"></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="sim.js"></script>
+<script type="module" src="scene.js"></script>
+<script type="module" src="demo.js"></script>
+<script type="module" src="report.js"></script>
+</body>
+</html>

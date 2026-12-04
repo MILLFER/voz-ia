@@ -1,0 +1,165 @@
+/* The hero scene: the phone photograph cut out (media/movil.webp), its screen drawn over it, the calls
+   around it. scene.js scrubs it with the scroll through the pinned section (--zoom, --on and the is-*
+   classes). Without JS or with reduced motion the section is one screen and shows the end state. */
+
+main > .hero.scene { height: auto; padding: 0; display: block; }
+html.scene-on main > .hero.scene { height: 400vh; height: 400svh; }
+.hero.scene > .scene__pin {
+  position: relative; z-index: 1; height: 100vh; height: 100svh;
+  padding-block: calc(var(--nav) + var(--hgap)) var(--hpadb);
+}
+html.scene-on .hero.scene > .scene__pin { position: sticky; top: 0; display: block; }
+.scene__grid { height: 100%; align-items: center; }
+
+.scene__text > * + * { margin-top: var(--s-5); }
+
+/* the tally: answered against unanswered; at the end the large buttons take its place */
+.count { display: flex; gap: var(--s-7); margin-top: var(--s-7) !important; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.count p { margin: 0; display: grid; gap: var(--s-1); }
+.count b { font: 500 56px/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #485c11; }
+.count span { font-size: var(--t-small); color: var(--muted); }
+.count__miss b { color: #b3261e; }
+/* the two buttons: side by side under the words, growing into the large pair at the end of the scroll */
+.scene__cta {
+  display: grid; grid-template-columns: 228px 228px; justify-content: start; gap: var(--s-3); margin-top: var(--s-6) !important;
+  transition: grid-template-columns .6s cubic-bezier(.2, .8, .2, 1), margin-top .6s cubic-bezier(.2, .8, .2, 1);
+}
+.scene__cta .btn {
+  width: 100%; height: 48px; justify-content: center; font-size: 16px;
+  transition: height .6s cubic-bezier(.2, .8, .2, 1), font-size .6s cubic-bezier(.2, .8, .2, 1), background-color .2s ease, border-color .2s ease, translate .2s ease;
+}
+.scene__cta .btn::after { display: none; }
+.scene .scene__cta .btn--secondary { border: 1.5px solid var(--ink); border-radius: var(--r-btn); text-decoration: none; background: transparent; padding-inline: var(--s-4); }
+.scene .scene__cta .btn--secondary:hover { background: color-mix(in oklab, var(--bg) 92%, var(--ink)); border-color: var(--ink); }
+/* the row keeps the large buttons' height from the start, and the tally only fades: nothing above or
+   beside the buttons moves when they grow */
+.scene__cta { height: 72px; align-items: start; }
+.scene.is-end .scene__cta { grid-template-columns: calc(50% - 6px) calc(50% - 6px); }
+.scene.is-end .scene__cta .btn { height: 72px; font-size: 21px; }
+.scene__cta + .demo-note { margin-top: var(--s-3); }
+.count { transition: opacity .4s ease; }
+.scene.is-end .count { opacity: 0; }
+.btn .play { width: .8em; height: .8em; margin-right: .5em; fill: currentColor; flex: none; }
+.demo-note { margin: 0; font-size: var(--t-small); color: var(--muted); min-height: 1.4em; }
+
+/* the stage: the photograph centred, the calls around it */
+.scene__stage { position: relative; height: 100%; min-height: 0; }
+.ph {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; scale: var(--zoom, .9);
+  height: min(100%, 760px); aspect-ratio: 689 / 1350;
+  filter: drop-shadow(0 40px 40px rgb(28 43 58 / .28));
+}
+.ph img { display: block; width: 100%; height: 100%; }
+/* the screen of the photograph, measured on media/movil.webp (x 27-662, y 15-1334 of 689x1350) */
+.ph__screen {
+  position: absolute; left: 3.92%; top: 1.11%; width: 92.31%; height: 97.7%;
+  border-radius: 13.4% / 6.44%; overflow: hidden; container-type: size; color: #f4f2ec;
+}
+.ph__a, .ph__b, .ph__on { position: absolute; inset: 0; padding: 0 8cqw; font-size: 2.3cqh; }
+.ph__status { display: flex; justify-content: space-between; align-items: center; height: 4.4em; font: 500 .9em/1 var(--font-text); }
+.ph__dots { display: flex; gap: .3em; }
+.ph__dots i { width: .45em; height: .45em; border-radius: 50%; background: currentColor; opacity: .6; }
+
+/* screen 1: one person on one call, the others waiting */
+.ph__a { text-align: center; transition: opacity .3s ease; }
+.ph__label { margin: 3.2em 0 0; font-size: .9em; color: #9aa6b2; }
+.ph__who { margin: .3em 0 0; font: 500 1.9em/1.1 var(--font-display); letter-spacing: -0.02em; }
+.ph__time { margin: .4em 0 0; font: 500 1em/1 var(--font-mono); color: #9aa6b2; font-variant-numeric: tabular-nums; }
+.ph__holds { display: grid; gap: .55em; margin-top: 3em; text-align: left; }
+.ph__holds p { display: none; grid-template-columns: 2.2em minmax(0, 1fr); align-items: center; column-gap: .7em; margin: 0; padding: .7em .8em; border-radius: 1em; background: #1b222b; font-weight: 500; }
+.ph__holds p.is-in { display: grid; animation: ph-in .35s cubic-bezier(.2, .8, .2, 1) both; }
+.ph__holds i { grid-row: 1 / 3; width: 2.2em; height: 2.2em; border-radius: 50%; background: #3a4654; }
+.ph__holds small { font-weight: 400; font-size: .85em; color: #f2b8b0; }
+.ph__busy { margin: 1em 0 0; font-size: .9em; font-weight: 500; color: #ff7b6e; }
+
+/* the switch: Voz IA comes on */
+.ph__on { display: grid; place-content: center; justify-items: center; gap: 1.2em; opacity: var(--on, 0); pointer-events: none; }
+.ph__ring { width: 7em; height: 7em; border-radius: 50%; border: 1.1em solid #dfecc6; box-shadow: 0 0 3em rgb(223 236 198 / .5); }
+.ph__on p { margin: 0; text-align: center; font: 500 1.8em/1.1 var(--font-display); }
+.ph__on small { display: block; font: 400 .55em/1.4 var(--font-text); color: #dfecc6; }
+
+/* screen 2: every call at once */
+.ph__b { display: flex; flex-direction: column; opacity: 0; transition: opacity .35s ease; }
+.scene.is-b .ph__b { opacity: 1; }
+.scene.is-b .ph__a { opacity: 0; }
+.ph__head { display: flex; align-items: center; gap: .6em; margin: .8em 0 1em; font: 500 1.35em/1.1 var(--font-display); }
+.ph__head small { margin-left: auto; font: 500 .6em/1 var(--font-mono); color: #dfecc6; }
+.ph__mini { width: 1.3em; height: 1.3em; border-radius: 50%; border: .28em solid #dfecc6; }
+.ph__calls { list-style: none; margin: 0; padding: 0; display: grid; gap: .5em; }
+.ph__calls li { display: grid; grid-template-columns: minmax(0, 1fr) 4.4em; align-items: center; gap: .6em; padding: .65em .8em; border-radius: .9em; background: #161d25; }
+.ph__calls span { display: grid; gap: .15em; font-weight: 500; font-size: .95em; min-width: 0; }
+.ph__calls small { font-weight: 400; font-size: .85em; color: #9aa6b2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph__calls em { display: flex; align-items: center; justify-content: flex-end; gap: 12%; height: 1.8em; }
+.ph__calls em i { width: 9%; height: 100%; border-radius: 99px; background: #dfecc6; scale: 1 .15; }
+.ph__calls li.is-done em { justify-content: center; }
+.ph__calls li.is-done em i { display: none; }
+.ph__calls li.is-done em::after { content: "✓"; display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: #dfecc6; color: #1c2b3a; font-style: normal; font-weight: 600; }
+.ph__sum { margin: auto 0 8cqw; padding: .85em 1em; border-radius: 1em; background: #dfecc6; color: #1c2b3a; font-weight: 500; text-align: center; opacity: 0; translate: 0 1em; transition: opacity .35s ease, translate .35s cubic-bezier(.2, .8, .2, 1); }
+.ph__sum.is-in { opacity: 1; translate: 0 0; }
+
+/* the calls around the phone, on the page's paper */
+.nts { position: absolute; inset: 0; pointer-events: none; }
+.nt {
+  position: absolute; left: var(--x); top: var(--y); width: 200px; translate: -50% -50%;
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 16px; color: #1c2b3a; font-size: 13px; line-height: 1.3;
+  background: #fff; border: 1px solid rgb(28 43 58 / .08);
+  box-shadow: 0 18px 36px -18px rgb(28 43 58 / .35);
+  opacity: 0; scale: .85;
+  transition: opacity .35s ease, scale .35s cubic-bezier(.2, .8, .2, 1), left .6s cubic-bezier(.5, 0, .2, 1), top .6s cubic-bezier(.5, 0, .2, 1), background-color .3s ease, border-color .3s ease;
+}
+.nt p { margin: 0; display: grid; gap: 2px; font-weight: 500; min-width: 0; }
+.nt small { font-weight: 400; font-size: 12px; color: #5f6b78; }
+.nt > i { position: relative; width: 30px; height: 30px; border-radius: 50%; background: #e4e8ee; }
+.nt > i::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; background: #3a4a5e;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1.5h3l1.4 3.6-1.9 1.2a8 8 0 0 0 4.2 4.2l1.2-1.9 3.6 1.4v3A1.5 1.5 0 0 1 13 14.5 12.5 12.5 0 0 1 1.5 3 1.5 1.5 0 0 1 3 1.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1.5h3l1.4 3.6-1.9 1.2a8 8 0 0 0 4.2 4.2l1.2-1.9 3.6 1.4v3A1.5 1.5 0 0 1 13 14.5 12.5 12.5 0 0 1 1.5 3 1.5 1.5 0 0 1 3 1.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.nt.is-in { opacity: 1; scale: 1; }
+.nt.is-in:not(.is-miss, .is-ok) { animation: nt-buzz .5s linear infinite; }
+.nt.is-in:not(.is-miss, .is-ok) > i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #3a4a5e; animation: nt-ring 1s ease-out infinite; }
+.nt.is-miss { border-color: rgb(179 38 30 / .25); }
+.nt.is-miss > i { background: #fbe9e7; }
+.nt.is-miss > i::before { background: #b3261e; }
+.nt.is-miss small { color: #b3261e; }
+.nt.is-ok { background: #eef5e2; border-color: #cddfae; }
+.nt.is-ok > i { background: #1c2b3a; }
+.nt.is-ok > i::before { -webkit-mask: none; mask: none; content: "✓"; width: auto; height: auto; display: grid; place-items: center; font-weight: 600; font-size: 15px; color: #dfecc6; background: none; }
+.nt.is-ok small { color: #485c11; }
+.nt.is-gone { left: 50%; top: 50%; opacity: 0; scale: .35; }
+
+@keyframes ph-in { from { opacity: 0; translate: 0 .6em; } }
+@keyframes nt-ring { from { scale: 1; opacity: .7; } to { scale: 1.6; opacity: 0; } }
+@keyframes nt-buzz { 0%, 100% { rotate: 0deg; } 20% { rotate: -1.5deg; } 40% { rotate: 1.5deg; } 60% { rotate: -1deg; } 80% { rotate: 1deg; } }
+
+/* tablet and phone: the words on top, the stage in what is left of the screen */
+@media (max-width: 1023px) {
+  .scene__grid { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-5); }
+  .scene__stage { flex: 1 1 0; min-height: 0; }
+  .count { margin-top: var(--s-4) !important; padding-top: var(--s-3); gap: var(--s-6); }
+  .count p { grid-template-columns: auto auto; align-items: baseline; gap: var(--s-2); }
+  .count b { font-size: 32px; }
+}
+@media (max-width: 639px) {
+  .scene .hero__lead { display: none; }
+  .scene__cta, .scene.is-end .scene__cta { grid-template-columns: calc(50% - 4px) calc(50% - 4px); gap: var(--s-2); margin-top: var(--s-4) !important; height: 60px; }
+  .scene__cta .btn { padding-inline: var(--s-2); font-size: 15px; }
+  .scene.is-end .scene__cta .btn { height: 60px; font-size: 17px; }
+  @media (max-width: 379px) { .scene__cta, .scene.is-end .scene__cta { grid-template-columns: minmax(0, 1fr); height: auto; } }
+  .ph { height: 100%; }
+  .ph__a, .ph__b, .ph__on { font-size: 2.6cqh; }
+  .ph__head small { display: none; }
+  .ph__sum { font-size: .85em; padding: .7em .6em; }
+  .nt { left: var(--mx, 50%); top: var(--my, 50%); width: 112px; grid-template-columns: 18px minmax(0, 1fr); gap: 6px; padding: 6px 7px; border-radius: 10px; font-size: 10px; }
+  .nt small { font-size: 9.5px; }
+  .nt > i { width: 18px; height: 18px; }
+  .nt > i::before { width: 9px; height: 9px; }
+  .nt.is-ok > i::before { font-size: 10px; }
+  .nt--wide { display: none; }
+  .nt.is-gone { left: 50%; top: 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nt, .nt > i::after, .ph__holds p.is-in { animation: none !important; }
+  .scene__cta, .scene__cta .btn, .count { transition: none; }
+}

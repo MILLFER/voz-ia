@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe de beneficio de Voz IA · Nuberu</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Tomorrow:wght@500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- The downloadable report: built in the browser from the simulation the visitor sent (report.js passes it
+     in the address after #). "Descargar PDF" opens the print dialog, where the visitor saves it as a PDF. -->
+<style>
+  :root { --bg: #f4f2ec; --paper: #fff; --ink: #1c2b3a; --muted: #5f6b78; --line: #e3e1da; --lime: #dfecc6; --green: #485c11; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 "DM Sans", system-ui, sans-serif; }
+  .bar { max-width: 860px; margin: 0 auto; padding: 24px 24px 0; display: flex; gap: 12px; justify-content: flex-end; align-items: center; }
+  .bar p { margin: 0 auto 0 0; font-size: 13px; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 8px; border: 0; background: var(--ink); color: var(--bg); font: 500 15px/1 "DM Sans", sans-serif; cursor: pointer; text-decoration: none; }
+  .btn--ghost { background: transparent; color: var(--ink); border: 1px solid rgb(28 43 58 / .3); }
+  .sheet { max-width: 860px; margin: 24px auto 64px; padding: 56px 64px; background: var(--paper); border-radius: 16px; box-shadow: 0 24px 60px -30px rgb(28 43 58 / .35); }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  header svg { height: 30px; width: auto; color: var(--ink); }
+  .meta { text-align: right; font-size: 13px; color: var(--muted); }
+  .meta b { display: block; color: var(--ink); font-size: 15px; }
+  h1 { margin: 36px 0 6px; font: 500 34px/1.1 "Tomorrow", sans-serif; letter-spacing: -0.02em; }
+  .lead { margin: 0 0 32px; color: var(--muted); }
+  h2 { margin: 36px 0 14px; font: 500 19px/1.2 "Tomorrow", sans-serif; }
+  .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+  .box { border-radius: 14px; padding: 22px 24px; background: var(--bg); }
+  .box--ink { background: var(--ink); color: var(--bg); }
+  .box p { margin: 0; font-size: 13px; color: var(--muted); }
+  .box--ink p { color: #b4bec9; }
+  .big { margin: 6px 0 4px !important; font: 500 40px/1 "Tomorrow", sans-serif !important; letter-spacing: -0.03em; color: var(--ink) !important; font-variant-numeric: tabular-nums; }
+  .box--ink .big { color: var(--lime) !important; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .tiles .big { font-size: 28px !important; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  td:last-child { text-align: right; font-family: "DM Mono", monospace; font-variant-numeric: tabular-nums; }
+  ol { margin: 0; padding-left: 20px; }
+  ol li { margin: 6px 0; }
+  .how p { margin: 6px 0; font-size: 14px; }
+  .note { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .empty { max-width: 560px; margin: 96px auto; text-align: center; }
+  @media (max-width: 700px) {
+    .sheet { padding: 32px 24px; margin: 16px; border-radius: 12px; }
+    .hero, .tiles { grid-template-columns: 1fr; }
+    header { flex-direction: column; } .meta { text-align: left; }
+    .bar { flex-wrap: wrap; } .bar p { flex-basis: 100%; }
+  }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    body { background: #fff; }
+    .bar { display: none; }
+    .sheet { margin: 0; padding: 0; box-shadow: none; max-width: none; border-radius: 0; }
+    .box, .box--ink { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2, .hero, .tiles, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <p>Para guardarlo, pulsa «Descargar PDF» y elige «Guardar como PDF».</p>
+  <a class="btn btn--ghost" href="index.html#simulador">Volver al simulador</a>
+  <button class="btn" type="button" onclick="window.print()">Descargar PDF</button>
+</div>
+<main class="sheet" id="sheet"></main>
+
+<template id="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="339 1300 1409 258" aria-label="Nuberu" role="img"><g transform="translate(0.000000,3072.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"><path d="M15153 17670 c-154 -17 -321 -78 -458 -165 -79 -51 -221 -193 -273 -275 -53 -81 -108 -187 -102 -194 3 -2 80 -8 171 -12 l166 -7 30 55 c38 66 121 159 178 198 157 108 382 159 585 134 324 -40 536 -212 629 -509 12 -38 26 -84 32 -101 5 -17 9 -50 9 -73 l0 -43 43 6 c93 15 322 18 377 6 213 -47 328 -102 413 -194 45 -50 95 -141 118 -216 18 -61 20 -89 17 -232 l-3 -163 -42 -87 c-81 -171 -204 -263 -433 -325 -44 -12 -170 -17 -645 -23 -324 -4 -598 -8 -607 -9 -16 -1 -18 -14 -18 -131 l0 -130 628 0 c577 0 637 2 733 19 166 31 287 82 405 173 77 59 84 65 158 163 73 96 107 163 146 285 32 100 33 112 33 256 -1 180 -15 249 -80 394 -18 41 -98 167 -119 187 -7 8 -19 22 -26 31 -23 32 -144 129 -205 164 -129 76 -287 120 -485 133 -54 4 -101 12 -106 19 -5 6 -28 47 -52 91 -151 285 -389 471 -715 560 -70 19 -386 29 -502 15z"/><path d="M8640 17375 c-47 -11 -175 -44 -378 -98 -84 -23 -83 -33 10 -67 77 -28 107 -55 118 -106 5 -22 10 -424 10 -905 l0 -867 23 -14 c28 -19 164 -71 237 -92 93 -26 319 -35 491 -20 149 14 191 23 298 63 116 44 259 171 328 293 23 40 56 116 74 168 30 92 31 101 32 270 0 201 -7 237 -80 388 -61 129 -143 212 -274 276 -84 41 -105 47 -201 56 -124 12 -263 -1 -340 -31 -69 -27 -158 -73 -197 -103 -19 -14 -39 -26 -43 -26 -4 0 -8 187 -8 415 l0 415 -22 -1 c-13 -1 -48 -7 -78 -14z m558 -890 c66 -20 117 -49 166 -94 51 -48 81 -96 119 -194 31 -81 32 -84 31 -252 0 -158 -2 -176 -28 -255 -58 -177 -150 -278 -300 -330 -137 -47 -341 -3 -420 90 l-26 32 0 448 0 448 46 41 c65 57 136 79 260 80 64 1 119 -5 152 -14z"/><path d="M3445 17351 c-7 -13 22 -41 43 -41 39 -1 147 -66 174 -105 55 -78 58 -124 58 -893 0 -596 -2 -708 -16 -781 -19 -99 -52 -171 -91 -199 -33 -23 -120 -62 -138 -62 -14 0 -41 -28 -34 -35 8 -8 697 -13 709 -5 16 10 5 40 -14 40 -28 0 -124 52 -159 85 -41 39 -70 127 -86 256 -15 115 -15 1359 -1 1359 6 0 138 -129 293 -287 640 -652 1423 -1438 1437 -1443 8 -3 51 -6 95 -5 l80 0 6 850 c6 800 14 1018 37 1048 5 7 12 24 16 39 8 35 82 98 143 122 57 23 73 34 73 52 0 12 -60 14 -354 14 -236 0 -357 -4 -361 -10 -9 -15 14 -40 36 -40 38 0 130 -53 163 -94 51 -62 56 -77 72 -203 11 -90 14 -250 14 -690 0 -503 -2 -573 -15 -573 -8 0 -15 4 -15 8 0 15 -191 212 -520 536 -179 176 -493 488 -697 693 l-373 373 -284 0 c-163 0 -287 -4 -291 -9z"/><path d="M12195 16725 c-88 -24 -258 -67 -304 -76 -84 -17 -121 -30 -121 -42 0 -7 25 -26 55 -41 30 -16 65 -40 77 -53 l23 -25 0 -536 c0 -612 7 -565 -90 -648 -55 -46 -69 -80 -32 -78 9 0 163 1 342 2 l325 2 0 24 c0 17 -9 27 -32 36 -58 23 -96 59 -125 117 l-28 58 0 355 0 355 29 59 c34 69 94 133 149 160 53 25 144 23 197 -4 46 -24 132 -79 170 -109 45 -37 54 -29 46 47 -3 37 -9 142 -13 235 l-6 167 -41 0 c-185 0 -402 -119 -487 -266 -17 -30 -35 -54 -40 -54 -5 0 -9 70 -9 165 0 186 7 175 -85 150z"/><path d="M10760 16715 c-145 -26 -222 -60 -348 -153 -239 -177 -338 -501 -252 -829 36 -141 83 -227 175 -318 158 -159 298 -214 545 -215 206 0 320 43 482 182 104 89 229 265 215 302 -10 27 -25 19 -101 -53 -134 -127 -221 -162 -417 -169 -136 -4 -158 0 -285 58 -78 35 -188 140 -222 210 -30 62 -62 193 -62 251 0 87 -53 79 547 79 l534 0 -7 88 c-24 326 -227 536 -552 571 -125 13 -156 13 -252 -4z m238 -142 c106 -50 202 -211 202 -338 l0 -52 -332 -6 c-234 -4 -336 -3 -345 5 -14 11 -12 35 9 133 28 128 134 245 253 276 45 12 172 1 213 -18z"/><path d="M6665 16690 c-27 -5 -143 -9 -257 -9 -115 -1 -208 -4 -208 -8 0 -16 17 -32 73 -67 47 -30 63 -48 88 -99 l32 -62 2 -445 c3 -501 1 -488 80 -610 52 -81 73 -100 155 -141 81 -41 219 -57 362 -42 131 14 295 86 419 184 20 16 42 29 47 29 6 0 14 -21 18 -47 17 -119 55 -139 279 -149 225 -9 291 11 198 61 -20 11 -54 44 -77 74 l-41 54 -6 601 c-4 331 -7 616 -8 634 l-1 32 -280 0 c-240 0 -280 -2 -280 -15 0 -8 28 -28 62 -45 80 -40 85 -44 110 -99 31 -67 38 -193 31 -599 l-6 -353 -34 -28 c-46 -38 -132 -79 -212 -102 -141 -40 -287 -13 -368 68 -86 86 -83 57 -83 661 l0 532 -22 -1 c-13 -1 -45 -5 -73 -9z"/><path d="M13490 16690 c-30 -5 -144 -8 -252 -9 -231 -1 -245 -10 -122 -71 50 -25 87 -64 105 -110 10 -27 15 -145 19 -500 6 -502 3 -468 61 -586 32 -63 102 -127 185 -170 l76 -38 166 0 c134 0 177 4 217 18 84 30 247 114 303 156 29 22 57 40 62 40 6 0 10 -14 10 -31 0 -48 29 -98 73 -127 39 -26 44 -27 237 -30 117 -3 205 0 215 5 15 9 13 14 -21 39 -64 46 -111 101 -128 146 -12 36 -15 140 -19 646 -3 332 -9 607 -13 610 -5 4 -125 6 -266 4 -249 -3 -258 -3 -258 -22 0 -13 17 -31 51 -51 63 -39 95 -89 114 -179 12 -59 14 -137 8 -466 l-6 -395 -36 -27 c-137 -105 -326 -147 -466 -103 -79 25 -124 64 -163 144 l-32 67 0 433 c0 239 -3 475 -6 525 -8 104 2 98 -114 82z"/></g></svg></template>
+
+<script>
+  const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const eur = (n) => `${fmt(Math.round(n / 100) * 100)} €`;
+  const dec = (n) => (Math.round(n * 10) / 10).toFixed(1).replace('.', ',');
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sheet = document.getElementById('sheet');
+
+  let d = null;
+  try { d = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch { d = null; }
+
+  if (!d || !d.sim || !d.sim.calls) {
+    document.querySelector('.bar').hidden = true;
+    sheet.outerHTML = '<div class="empty"><h1>No hay ninguna simulación</h1><p class="lead">Calcula tu ahorro en el simulador y descarga el informe desde allí.</p><a class="btn" href="index.html#simulador">Ir al simulador</a></div>';
+  } else {
+    const s = d.sim;
+    const date = new Date(d.fecha || Date.now()).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    const total = s.save + s.rev;
+    sheet.innerHTML = `
+      <header>
+        <span data-logo></span>
+        <div class="meta"><b>${esc(d.empresa)}</b>Preparado para ${esc(d.nombre)}<br>${date}</div>
+      </header>
+      <h1>Informe de beneficio de Voz IA</h1>
+      <p class="lead">${esc(s.sector)} · ${fmt(s.calls)} llamadas al mes · ${fmt(s.staff)} ${s.staff === 1 ? 'persona' : 'personas'} al teléfono</p>
+
+      <div class="hero">
+        <div class="box box--ink"><p>Beneficio total al año</p><p class="big">${eur(total)}</p><p>Ahorro en atención más los ingresos de las llamadas que hoy se pierden.</p></div>
+        <div class="box"><p>Ahorro en atención al año</p><p class="big">${eur(s.save)}</p><p>Entre ${eur(s.low)} y ${eur(s.high)} según cuántas resuelva.</p></div>
+      </div>
+      <div class="tiles">
+        <div class="box"><p>Ingresos recuperados al año</p><p class="big">${eur(s.rev)}</p></div>
+        <div class="box"><p>Llamadas recuperadas al mes</p><p class="big">${fmt(s.rec)}</p></div>
+        <div class="box"><p>Puestos liberados</p><p class="big">${dec(s.fte)}</p></div>
+      </div>
+
+      <h2>Los datos de tu negocio</h2>
+      <table>
+        <tr><td>Sector</td><td>${esc(s.sector)}</td></tr>
+        <tr><td>Llamadas al mes</td><td>${fmt(s.calls)}</td></tr>
+        <tr><td>Personas al teléfono</td><td>${fmt(s.staff)}</td></tr>
+        <tr><td>Coste empresa de cada puesto al mes</td><td>${fmt(s.cost)} €</td></tr>
+        <tr><td>Jornada dedicada al teléfono</td><td>${s.phone} %</td></tr>
+        <tr><td>Llamadas que se pierden hoy</td><td>${s.lost} %</td></tr>
+        <tr><td>Llamadas que resuelve la IA</td><td>${s.ia} %</td></tr>
+        <tr><td>Ticket medio por cita o servicio</td><td>${fmt(s.ticket)} €</td></tr>
+      </table>
+
+      <h2>Cómo se calcula</h2>
+      <div class="how">
+        <p><b>Ahorro en atención</b> = personas × jornada al teléfono × llamadas que resuelve la IA × coste del puesto × 12 meses.</p>
+        <p><b>Llamadas recuperadas</b> = llamadas al mes × llamadas que se pierden hoy.</p>
+        <p><b>Ingresos recuperados</b> = llamadas recuperadas × ticket medio × 12 meses.</p>
+      </div>
+
+      <h2>Próximos pasos</h2>
+      <ol>
+        <li>Un fundador de Nuberu te escribe a ${esc(d.email)} en menos de 24 h laborables.</li>
+        <li>Repasamos contigo las cifras y los tipos de llamada que recibe tu negocio.</li>
+        <li>Te enviamos la propuesta: conexión con tu centralita y tu software, y puesta en marcha por fases.</li>
+      </ol>
+
+      <p class="note">Cifras orientativas calculadas con los datos que has introducido en el simulador; no son una oferta ni un compromiso de resultado. Nuberutec S.L. · Servidores en España; la información no sale de Europa.</p>`;
+    const logo = document.getElementById('logo').content.firstElementChild.cloneNode(true);
+    sheet.querySelector('[data-logo]').replaceWith(logo);
+  }
+</script>
+</body>
+</html>
