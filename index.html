@@ -108,7 +108,8 @@
     animation: play-press 2.4s ease-in-out infinite;
   }
   .dg-play:hover { background: #cfe2ad; translate: -50% -2px; }
-  .dg .dg-node .dg-play svg.play { display: block; flex: none; width: 10px; height: 10px; fill: #1c2b3a; stroke: none; }
+  .dg .dg-node .dg-play svg.play { display: block; flex: none; box-sizing: content-box; width: 14px; height: 14px; padding: 7px; border-radius: 50%; background: #1c2b3a; fill: #dfecc6; stroke: none; }
+  .dg .dg-node .dg-play { padding-left: 8px; gap: 10px; }
   .dg-play::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid #9fbf6a; pointer-events: none; opacity: 0; animation: play-ring 2.4s ease-out infinite; }
   .dg-play::before {
     content: ""; position: absolute; right: 6px; bottom: -14px; width: 26px; height: 26px; pointer-events: none;
