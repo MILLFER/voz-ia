@@ -97,30 +97,44 @@
   .case__stat b { font: var(--display-weight) clamp(40px, 3vw + 16px, 56px)/1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); font-variant-numeric: tabular-nums; }
   .case__stat span { color: var(--muted); }
   #caso .demo-note { margin-top: var(--s-4); }
-  /* the real call's play button, hung under the diagram's Voz IA node */
+  /* the real call's play button, hung under the diagram's Voz IA node: lime, with a mouse pointer that
+     comes in and clicks it on a loop (the button gives under the click and sends out a ring) */
   .dg-play {
     position: absolute; left: 50%; top: calc(100% + 14px); translate: -50% 0; z-index: 3; pointer-events: auto;
-    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer;
-    padding: 9px 16px; border: 0; border-radius: 99px; background: #1c2b3a; color: #f4f2ec;
-    font: 500 14px/1 var(--font-text); box-shadow: 0 10px 24px -10px rgb(28 43 58 / .6);
+    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; cursor: pointer;
+    padding: 10px 18px; border: 0; border-radius: 99px; background: #dfecc6; color: #1c2b3a;
+    font: 600 14px/1 var(--font-text); box-shadow: 0 10px 24px -10px rgb(28 43 58 / .55), 0 0 0 1px rgb(28 43 58 / .12);
     transition: translate .2s ease, background-color .2s ease;
+    animation: play-press 2.4s ease-in-out infinite;
   }
-  .dg-play:hover { background: #3a4a5e; translate: -50% -2px; }
-  /* it breathes (grows and shrinks) and sends out a ring, so it reads as something to press; it holds still under the pointer */
-  .dg-play { animation: play-breathe 1.6s ease-in-out infinite; }
-  .dg-play::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid #3a4a5e; pointer-events: none; animation: play-ring 1.6s ease-out infinite; }
-  .dg-play:hover, .dg-play:focus-visible { animation-play-state: paused; }
-  .dg-play:hover::after { animation: none; opacity: 0; }
-  @keyframes play-breathe { 0%, 100% { scale: 1; } 50% { scale: 1.1; } }
-  @keyframes play-ring { 0% { opacity: .7; scale: 1; } 100% { opacity: 0; scale: 1.35; } }
-  @media (prefers-reduced-motion: reduce) { .dg-play, .dg-play::after { animation: none; } }
+  .dg-play:hover { background: #cfe2ad; translate: -50% -2px; }
+  .dg .dg-node .dg-play svg.play { display: block; flex: none; width: 10px; height: 10px; fill: #1c2b3a; stroke: none; }
+  .dg-play::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid #9fbf6a; pointer-events: none; opacity: 0; animation: play-ring 2.4s ease-out infinite; }
+  .dg-play::before {
+    content: ""; position: absolute; right: 6px; bottom: -14px; width: 26px; height: 26px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l13.5 7.4-5.9 1.6 3.4 6.3-2.6 1.4-3.4-6.3L5.6 17.5z' fill='white' stroke='%231c2b3a' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 3px 4px rgb(28 43 58 / .35));
+    animation: play-cursor 2.4s ease-in-out infinite;
+  }
+  .dg-play:hover, .dg-play:hover::before, .dg-play:hover::after { animation: none; }
+  .dg-play:hover::before { opacity: 0; }
+  @keyframes play-cursor {
+    0% { opacity: 0; translate: 34px 30px; scale: 1; }
+    15% { opacity: 1; }
+    45% { translate: 0 0; scale: 1; }
+    52% { translate: 0 0; scale: .8; }
+    60% { translate: 0 0; scale: 1; }
+    82% { opacity: 1; translate: 0 0; }
+    100% { opacity: 0; translate: 34px 30px; }
+  }
+  @keyframes play-press { 0%, 48%, 100% { scale: 1; } 53% { scale: .93; } 62% { scale: 1.06; } 72% { scale: 1; } }
+  @keyframes play-ring { 0%, 52% { opacity: 0; scale: 1; } 55% { opacity: .9; scale: 1; } 85%, 100% { opacity: 0; scale: 1.4; } }
+  @media (prefers-reduced-motion: reduce) { .dg-play, .dg-play::after { animation: none; } .dg-play::before { animation: none; opacity: 1; } }
   .dg-play:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
   /* a phone stacks the diagram (call, Voz IA, the three results): the button sits to the left of the node */
   @media (max-width: 639px) {
     .dg-play { top: 50%; left: auto; right: calc(100% + 10px); translate: 0 -50%; width: 118px; white-space: normal; text-align: left; line-height: 1.25; padding: 8px 12px; border-radius: 14px; font-size: 12px; }
     .dg-play:hover { translate: 0 calc(-50% - 2px); }
   }
-  .dg-play .play { width: 10px; height: 10px; fill: #dfecc6; }
   /* the footer: the company, the co-funding note, the main site's links */
   .foot__addr { font-style: normal; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
   .foot__addr a { color: var(--ink); }

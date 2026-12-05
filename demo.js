@@ -74,7 +74,7 @@ if (casePanel) {
     btn.type = 'button';
     btn.className = 'dg-play';
     btn.dataset.listen = casePanel.dataset.caseCall;
-    btn.innerHTML = '<svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg>Escuchar llamada real';
+    btn.innerHTML = '<svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg>Escucha cómo atiende';
     core.append(btn);
   };
   new MutationObserver(place).observe(casePanel, { childList: true, subtree: true });
