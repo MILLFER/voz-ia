@@ -106,6 +106,14 @@
     transition: translate .2s ease, background-color .2s ease;
   }
   .dg-play:hover { background: #3a4a5e; translate: -50% -2px; }
+  /* it breathes (grows and shrinks) and sends out a ring, so it reads as something to press; it holds still under the pointer */
+  .dg-play { animation: play-breathe 1.6s ease-in-out infinite; }
+  .dg-play::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid #3a4a5e; pointer-events: none; animation: play-ring 1.6s ease-out infinite; }
+  .dg-play:hover, .dg-play:focus-visible { animation-play-state: paused; }
+  .dg-play:hover::after { animation: none; opacity: 0; }
+  @keyframes play-breathe { 0%, 100% { scale: 1; } 50% { scale: 1.1; } }
+  @keyframes play-ring { 0% { opacity: .7; scale: 1; } 100% { opacity: 0; scale: 1.35; } }
+  @media (prefers-reduced-motion: reduce) { .dg-play, .dg-play::after { animation: none; } }
   .dg-play:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
   /* a phone stacks the diagram (call, Voz IA, the three results): the button sits to the left of the node */
   @media (max-width: 639px) {
