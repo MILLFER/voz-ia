@@ -220,6 +220,8 @@
 
   /* the tab screens and the step panels: one drawn card each, on the lit ground */
   #puesta .panel { --p-h: 260px; }
+  /* the three step titles keep two lines of room, so the three panels start on one line */
+  @media (min-width: 640px) { #puesta .card h3 { min-height: 2.6em; min-height: 2lh; } }
   #puesta .stage > .at-rise { --ax: max(20px, 50% - 150px); --ay: 32px; --fit-max: 300px; }
   .d-card .d-card__row + .d-note__line { margin-top: 8px; }
   @media (max-width: 639px) { #puesta .panel { --p-h: 200px; } }
@@ -560,8 +562,7 @@
       <div class="grid">
         <article class="card card--row card--open span-4">
           <span class="step-num">1</span>
-          <h3>Conectamos</h3>
-          <p>Conectamos Voz IA a tu centralita y a tu software de gestión, por API o con una conexión a medida.</p>
+          <h3>Conectamos tu centralita y tu software</h3>
           <div class="panel" role="img" aria-label="La centralita y el software de gestión, conectados">
             <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
               <div class="d-card__row"><h5>Conexiones</h5><span class="d-chip">Paso 1</span></div>
@@ -573,8 +574,7 @@
         </article>
         <article class="card card--row card--open span-4">
           <span class="step-num">2</span>
-          <h3>Adaptamos</h3>
-          <p>Adaptamos el agente a tus servicios, tus casos habituales y vuestra forma de hablar con los clientes.</p>
+          <h3>Adaptamos el agente a tu negocio</h3>
           <div class="panel" role="img" aria-label="Los servicios, los casos y el tono del negocio, incorporados al agente">
             <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
               <div class="d-card__row"><h5>Tu negocio</h5><span class="d-chip">Paso 2</span></div>
@@ -586,8 +586,7 @@
         </article>
         <article class="card card--row card--open span-4">
           <span class="step-num">3</span>
-          <h3>Desplegamos el tráfico paulatinamente</h3>
-          <p>Empezamos con una parte de las llamadas y subimos cuando los indicadores lo confirman.</p>
+          <h3>Desplegamos la atención de llamadas paulatinamente</h3>
           <div class="panel" role="img" aria-label="El tráfico atendido sube por fases">
             <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
               <div class="d-card__row"><h5>Tráfico atendido</h5><span class="d-chip">Paso 3</span></div>
