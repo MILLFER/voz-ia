@@ -97,17 +97,18 @@
   .case__stat b { font: var(--display-weight) clamp(40px, 3vw + 16px, 56px)/1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); font-variant-numeric: tabular-nums; }
   .case__stat span { color: var(--muted); }
   #caso .demo-note { margin-top: var(--s-4); }
-  /* the real call's play button, above the diagram's Voz IA node (the space there is always free): lime, with a mouse pointer that
+  /* the real call's play button, centred over the diagram's Voz IA node and above the top branch, so it never
+     meets a line or a result: lime, with a mouse pointer that
      comes in and clicks it on a loop (the button gives under the click and sends out a ring) */
   .dg-play {
-    position: absolute; left: 50%; bottom: calc(100% + 16px); translate: -80% 0; z-index: 3; pointer-events: auto;
+    position: absolute; left: 50%; bottom: calc(100% + 112px); translate: -50% 0; z-index: 3; pointer-events: auto;
     display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; cursor: pointer;
     padding: 10px 18px; border: 0; border-radius: 99px; background: #dfecc6; color: #1c2b3a;
     font: 600 14px/1 var(--font-text); box-shadow: 0 10px 24px -10px rgb(28 43 58 / .55), 0 0 0 1px rgb(28 43 58 / .12);
     transition: translate .2s ease, background-color .2s ease;
     animation: play-press 2.4s ease-in-out infinite;
   }
-  .dg-play:hover { background: #cfe2ad; translate: -80% -2px; }
+  .dg-play:hover { background: #cfe2ad; translate: -50% -2px; }
   .dg .dg-node .dg-play svg.play { display: block; flex: none; box-sizing: content-box; width: 14px; height: 14px; padding: 7px; border-radius: 50%; background: #1c2b3a; fill: #dfecc6; stroke: none; }
   .dg .dg-node .dg-play { padding-left: 8px; gap: 10px; }
   .dg-play::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid #9fbf6a; pointer-events: none; opacity: 0; animation: play-ring 2.4s ease-out infinite; }
@@ -131,6 +132,8 @@
   @keyframes play-ring { 0%, 52% { opacity: 0; scale: 1; } 55% { opacity: .9; scale: 1; } 85%, 100% { opacity: 0; scale: 1.4; } }
   @media (prefers-reduced-motion: reduce) { .dg-play, .dg-play::after { animation: none; } .dg-play::before { animation: none; opacity: 1; } }
   .dg-play:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+  /* the three results (Creada, Anulada, Consultada) share one width; the diagram measures them with it */
+  [data-case-call] .dg-node:is(.dg-node--card, .dg-node--pill):has(.dg-st) { min-width: 168px; }
   /* a phone stacks the diagram (call, Voz IA, the three results): the button sits to the left of the node */
   @media (max-width: 639px) {
     .dg-play { top: 50%; bottom: auto; left: auto; right: calc(100% + 10px); translate: 0 -50%; width: 118px; white-space: normal; text-align: left; line-height: 1.25; padding: 8px 12px; border-radius: 14px; font-size: 12px; }
