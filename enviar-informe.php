@@ -1,5 +1,6 @@
 <?php
-// Receives the simulator's report form (index.html, #descargar) and emails the lead to Nuberu.
+// Receives the simulator's report form (index.html, #descargar) and the meeting request (tipo=reunion,
+// the dialog under the questions) and emails each lead to Nuberu.
 // Needs PHP with mail() configured on the server; change $to or $from here if needed.
 header('Content-Type: application/json; charset=utf-8');
 
@@ -25,30 +26,46 @@ if (field('web') !== '') {
     exit;
 }
 
+$tipo = field('tipo') === 'reunion' ? 'reunion' : 'informe';
 $nombre = field('nombre');
 $empresa = field('empresa');
 $telefono = field('telefono', 40);
 $email = filter_var(field('email'), FILTER_VALIDATE_EMAIL);
 $simulacion = field('simulacion', 2000);
 $novedades = field('novedades') === 'si' ? 'Sí' : 'No';
+$franja = field('franja', 20);
 
-if ($nombre === '' || $empresa === '' || !$email) {
+// the report needs an email to send it on; the meeting needs a phone to call back
+$complete = $tipo === 'reunion'
+    ? ($nombre !== '' && $empresa !== '' && $telefono !== '')
+    : ($nombre !== '' && $empresa !== '' && $email);
+if (!$complete) {
     http_response_code(422);
     echo json_encode(['ok' => false]);
     exit;
 }
 
-$subject = 'Nuevo informe Voz IA: ' . $empresa;
-$body = "Una persona ha descargado el informe de beneficio de Voz IA.\n\n"
-    . "Nombre: $nombre\n"
-    . "Empresa: $empresa\n"
-    . "Email: $email\n"
-    . "Teléfono: " . ($telefono !== '' ? $telefono : '-') . "\n"
-    . "Quiere novedades: $novedades\n\n"
-    . "Simulación:\n$simulacion\n";
+if ($tipo === 'reunion') {
+    $subject = 'Petición de reunión Voz IA: ' . $empresa;
+    $body = "Una persona pide una reunión para ver el panel de Voz IA.\n\n"
+        . "Nombre: $nombre\n"
+        . "Empresa: $empresa\n"
+        . "Teléfono: $telefono\n"
+        . "Email: " . ($email ?: '-') . "\n"
+        . "Le viene mejor: " . ($franja !== '' ? $franja : '-') . "\n";
+} else {
+    $subject = 'Nuevo informe Voz IA: ' . $empresa;
+    $body = "Una persona ha descargado el informe de beneficio de Voz IA.\n\n"
+        . "Nombre: $nombre\n"
+        . "Empresa: $empresa\n"
+        . "Email: $email\n"
+        . "Teléfono: " . ($telefono !== '' ? $telefono : '-') . "\n"
+        . "Quiere novedades: $novedades\n\n"
+        . "Simulación:\n$simulacion\n";
+}
 
 $headers = "From: Web Voz IA <$from>\r\n"
-    . "Reply-To: $email\r\n"
+    . ($email ? "Reply-To: $email\r\n" : '')
     . "MIME-Version: 1.0\r\n"
     . "Content-Type: text/plain; charset=UTF-8\r\n"
     . "Content-Transfer-Encoding: 8bit";
