@@ -98,6 +98,7 @@
   .faq-cta__btns { display: flex; gap: var(--s-2); flex-wrap: wrap; }
   .faq-cta .btn { height: 48px; padding-inline: var(--s-5); justify-content: center; }
   .faq-cta .btn::after { display: none; }
+  .faq-cta .btn .wa { width: 18px; height: 18px; margin-right: 8px; fill: #25d366; flex: none; }
   #preguntas .faq-cta .btn--primary { background: #dfecc6; border-color: #dfecc6; color: #1c2b3a; }
   #preguntas .faq-cta .btn--secondary { border: 1.5px solid rgb(244 242 236 / .5); border-radius: var(--r-btn); background: transparent; color: #f4f2ec; text-decoration: none; padding-inline: var(--s-5); }
   #preguntas .faq-cta .btn--secondary:hover { border-color: #f4f2ec; background: rgb(244 242 236 / .08); }
@@ -142,8 +143,8 @@
     animation: play-press 2.4s ease-in-out infinite;
   }
   .dg-play:hover { background: #cfe2ad; translate: -50% -2px; }
-  .dg .dg-node .dg-play svg.play { display: block; flex: none; box-sizing: content-box; width: 14px; height: 14px; padding: 7px; border-radius: 50%; background: #1c2b3a; fill: #dfecc6; stroke: none; }
-  .dg .dg-node .dg-play { padding-left: 8px; gap: 10px; }
+  [data-case-call] .dg-play svg.play { display: block; flex: none; box-sizing: content-box; width: 14px; height: 14px; padding: 7px; border-radius: 50%; background: #1c2b3a; fill: #dfecc6; stroke: none; }
+  [data-case-call] .dg-play { padding-left: 8px; gap: 10px; }
   .dg-play::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid #9fbf6a; pointer-events: none; opacity: 0; animation: play-ring 2.4s ease-out infinite; }
   .dg-play::before {
     content: ""; position: absolute; right: 6px; bottom: -14px; width: 26px; height: 26px; pointer-events: none;
@@ -167,6 +168,10 @@
   .dg-play:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
   /* the three results (Creada, Anulada, Consultada) share one width; the diagram measures them with it */
   [data-case-call] .dg-node:is(.dg-node--card, .dg-node--pill):has(.dg-st) { min-width: 168px; }
+  /* from 640px it hangs from the panel itself, centred at its top, clear of the top result */
+  [data-case-call] { position: relative; }
+  .dg-play.dg-play--panel { top: 24px; bottom: auto; left: 50%; translate: -50% 0; }
+  .dg-play.dg-play--panel:hover { translate: -50% -2px; }
   /* a phone stacks the diagram (call, Voz IA, the three results): the button sits to the left of the node */
   @media (max-width: 639px) {
     .dg-play { top: 50%; bottom: auto; left: auto; right: calc(100% + 10px); translate: 0 -50%; width: 118px; white-space: normal; text-align: left; line-height: 1.25; padding: 8px 12px; border-radius: 14px; font-size: 12px; }
@@ -210,9 +215,9 @@
   @media (max-width: 1023px) { main > section { scroll-margin-top: 76px; } }
   html.nav-scrolled header.nav > .nav__bar { margin-top: 16px; padding: 12px 32px; background: #ffffffe6; box-shadow: 0 8px 32px #00000026; }
   header.nav .nav__logo .logo { height: 30px; }
-  header.nav .nav__links { justify-content: center; gap: 28px; align-self: center; }
+  header.nav .nav__links { justify-content: center; gap: 8px; align-self: center; }
   header.nav .nav__item { height: auto; }
-  header.nav .nav__link { height: auto; padding: 8px 12px; border-radius: 8px; font-size: 17px; font-weight: 500; color: #000; transition: color .3s ease, background-color .3s ease, translate .3s ease; }
+  header.nav .nav__link { height: auto; padding: 8px 12px; border-radius: 8px; font-size: 16px; font-weight: 500; color: #000; transition: color .3s ease, background-color .3s ease, translate .3s ease; }
   header.nav .nav__link::before { display: none; }
   header.nav .nav__link:hover { color: #3a4a5e; background: linear-gradient(135deg, #e4f0ff99, #e1e3f299); translate: 0 -2px; }
   header.nav .nav__actions .btn { height: 42px; padding-inline: 18px; border-radius: 12px; background: #3a4a5e; border-color: #3a4a5e; font-size: 16px; box-shadow: 0 4px 12px #3a4a5e33; }
@@ -220,9 +225,10 @@
   header.nav .nav__actions .btn::after { display: none; }
   /* a laptop (1024-1279): five words and the button share less room */
   @media (min-width: 1024px) and (max-width: 1279px) {
-    header.nav > .nav__bar { padding-inline: 24px; gap: var(--s-4); }
-    header.nav .nav__links { gap: 4px; }
-    header.nav .nav__link { padding: 8px 10px; font-size: 16px; }
+    header.nav > .nav__bar { padding-inline: 20px; gap: var(--s-3); }
+    header.nav .nav__links { gap: 0; }
+    header.nav .nav__link { padding: 8px 8px; font-size: 15px; }
+    header.nav .nav__actions .btn { padding-inline: 14px; font-size: 15px; }
     header.nav .nav__logo .logo { height: 26px; }
   }
   @media (max-width: 1023px) {
@@ -333,9 +339,9 @@
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="#simulador">Simulador</a></div>
       <div class="nav__item"><a class="nav__link" href="#caso">Caso de éxito</a></div>
-      <div class="nav__item"><a class="nav__link" href="#llamada">Llamadas</a></div>
+      <div class="nav__item"><a class="nav__link" href="#llamada">Consola</a></div>
       <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
-      <div class="nav__item"><a class="nav__link" href="#reunion-cta" data-meet-open>Pedir reunión</a></div>
+      <div class="nav__item"><a class="nav__link" href="#reunion-cta" data-meet-open>Solicitar información</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="#descargar" data-call data-tel=""><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h3l1.4 3.6-1.9 1.2a8 8 0 0 0 4.2 4.2l1.2-1.9 3.6 1.4v3A1.5 1.5 0 0 1 13 14.5 12.5 12.5 0 0 1 1.5 3 1.5 1.5 0 0 1 3 1.5z"/></svg>Prueba Voz IA</a>
@@ -670,32 +676,32 @@
         </div>
         <div class="faq-cta__btns">
           <button class="btn btn--primary" type="button" data-meet-open>Pedir reunión</button>
-          <a class="btn btn--secondary" href="https://wa.me/34627311876?text=Hola%2C%20tengo%20una%20duda%20sobre%20Voz%20IA" target="_blank" rel="noopener">Escríbenos tus dudas</a>
+          <a class="btn btn--secondary" href="https://wa.me/34627311876?text=Hola%2C%20tengo%20una%20duda%20sobre%20Voz%20IA" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Escríbenos tus dudas</a>
         </div>
       </div>
 
       <dialog class="meet" id="reunion" aria-labelledby="meet-h">
         <form class="form meet__form" method="post" action="enviar-informe.php" data-meet data-endpoint="enviar-informe.php"
-              data-sent="Recibido. Te llamamos en menos de 24 h laborables para cerrar el día."
+              data-sent="Recibido. Te llamamos en menos de 24 h laborables."
               data-failed="No hemos podido recibir tu petición. Escríbenos a info@nuberutec.com o llámanos al 627 311 876." novalidate>
           <button class="meet__close" type="button" data-meet-close aria-label="Cerrar">&times;</button>
-          <h3 id="meet-h">Pide una reunión para ver el panel</h3>
-          <p class="meet__lead">30 minutos, con ejemplos de tu sector. Te llamamos para cerrar el día.</p>
+          <h3 id="meet-h">Solicita información</h3>
+          <p class="meet__lead">Te llamamos para resolver tus dudas y, si quieres, te enseñamos el panel en una reunión de 30 minutos con ejemplos de tu sector.</p>
           <input type="hidden" name="tipo" value="reunion">
           <div class="meet__fields">
             <div class="field"><label for="m-name">Nombre</label><input id="m-name" name="nombre" type="text" autocomplete="name" required></div>
             <div class="field"><label for="m-company">Empresa</label><input id="m-company" name="empresa" type="text" autocomplete="organization" required></div>
             <div class="field"><label for="m-tel">Teléfono</label><input id="m-tel" name="telefono" type="tel" autocomplete="tel" required></div>
-            <div class="field"><label for="m-email">Email (opcional)</label><input id="m-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
+            <div class="field"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
           </div>
           <fieldset class="meet__when"><legend>¿Cuándo te viene mejor?</legend>
             <label><input type="radio" name="franja" value="Mañana" checked><span>Mañana</span></label>
             <label><input type="radio" name="franja" value="Tarde"><span>Tarde</span></label>
           </fieldset>
           <div class="sim__trap" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
-          <button class="btn btn--primary meet__send" type="submit">Pedir reunión</button>
+          <button class="btn btn--primary meet__send" type="submit">Enviar</button>
           <p class="form__status" role="status" data-meet-status></p>
-          <p class="form__legal">Nuberutec S.L. usará tus datos para organizar la reunión, a petición tuya. Más información en la <a class="link" href="https://nuberutec.com/privacy-policy">política de privacidad</a>.</p>
+          <p class="form__legal">Nuberutec S.L. usará tus datos para atender tu solicitud y, si la pides, organizar la reunión. Más información en la <a class="link" href="https://nuberutec.com/privacy-policy">política de privacidad</a>.</p>
         </form>
       </dialog>
     </div>
@@ -720,7 +726,7 @@
           <p class="foot__colab-note">Proyecto desarrollado por Nuberutec S.L. cofinanciado por el Ayuntamiento de Gijón a través de Gijón Impulsa en el marco del programa de Incentivos Impulsa - Subvenciones al Emprendimiento e Innovación, Línea I Aceleración de Proyectos.</p>
         </div>
         <div class="span-2 footer__col"><h3>Navegación</h3><ul>
-          <li><a href="#simulador">Simulador</a></li><li><a href="#caso">Caso de éxito</a></li><li><a href="#llamada">Llamadas</a></li>
+          <li><a href="#simulador">Simulador</a></li><li><a href="#caso">Caso de éxito</a></li><li><a href="#llamada">Consola</a></li>
           <li><a href="#puesta">Puesta en marcha</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Legal</h3><ul>
           <li><a href="https://nuberutec.com/legal">Información de la empresa</a></li>

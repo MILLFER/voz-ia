@@ -35,9 +35,9 @@ $simulacion = field('simulacion', 2000);
 $novedades = field('novedades') === 'si' ? 'Sí' : 'No';
 $franja = field('franja', 20);
 
-// the report needs an email to send it on; the meeting needs a phone to call back
+// the report needs an email; the information request needs a phone to call back and an email
 $complete = $tipo === 'reunion'
-    ? ($nombre !== '' && $empresa !== '' && $telefono !== '')
+    ? ($nombre !== '' && $empresa !== '' && $telefono !== '' && $email)
     : ($nombre !== '' && $empresa !== '' && $email);
 if (!$complete) {
     http_response_code(422);
@@ -46,12 +46,12 @@ if (!$complete) {
 }
 
 if ($tipo === 'reunion') {
-    $subject = 'Petición de reunión Voz IA: ' . $empresa;
-    $body = "Una persona pide una reunión para ver el panel de Voz IA.\n\n"
+    $subject = 'Solicitud de información Voz IA: ' . $empresa;
+    $body = "Una persona solicita información o una reunión para ver el panel de Voz IA.\n\n"
         . "Nombre: $nombre\n"
         . "Empresa: $empresa\n"
         . "Teléfono: $telefono\n"
-        . "Email: " . ($email ?: '-') . "\n"
+        . "Email: $email\n"
         . "Le viene mejor: " . ($franja !== '' ? $franja : '-') . "\n";
 } else {
     $subject = 'Nuevo informe Voz IA: ' . $empresa;
