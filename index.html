@@ -101,7 +101,7 @@
   #preguntas .faq-cta .btn--primary { background: #dfecc6; border-color: #dfecc6; color: #1c2b3a; }
   #preguntas .faq-cta .btn--secondary { border: 1.5px solid rgb(244 242 236 / .5); border-radius: var(--r-btn); background: transparent; color: #f4f2ec; text-decoration: none; padding-inline: var(--s-5); }
   #preguntas .faq-cta .btn--secondary:hover { border-color: #f4f2ec; background: rgb(244 242 236 / .08); }
-  @media (max-width: 639px) { .faq-cta { padding: var(--s-5); } .faq-cta__btns { width: 100%; display: grid; grid-template-columns: 1fr 1fr; } .faq-cta__btns .btn--primary { grid-column: 1 / -1; } }
+  @media (max-width: 639px) { .faq-cta { padding: var(--s-5); } .faq-cta__btns { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); } }
   .meet { width: min(520px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: var(--r-lg); background: var(--p-bg); color: var(--p-ink); box-shadow: 0 30px 80px -20px rgb(28 43 58 / .5); }
   .meet::backdrop { background: rgb(28 43 58 / .45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
   .form.meet__form { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); padding: var(--s-6); }
@@ -335,10 +335,10 @@
       <div class="nav__item"><a class="nav__link" href="#caso">Caso de éxito</a></div>
       <div class="nav__item"><a class="nav__link" href="#llamada">Llamadas</a></div>
       <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
-      <div class="nav__item"><a class="nav__link" href="#reunion-cta">Contacto</a></div>
+      <div class="nav__item"><a class="nav__link" href="#reunion-cta" data-meet-open>Pedir reunión</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="#descargar" data-call data-tel=""><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h3l1.4 3.6-1.9 1.2a8 8 0 0 0 4.2 4.2l1.2-1.9 3.6 1.4v3A1.5 1.5 0 0 1 13 14.5 12.5 12.5 0 0 1 1.5 3 1.5 1.5 0 0 1 3 1.5z"/></svg>Llamar a Voz IA</a>
+      <a class="btn btn--primary" href="#descargar" data-call data-tel=""><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h3l1.4 3.6-1.9 1.2a8 8 0 0 0 4.2 4.2l1.2-1.9 3.6 1.4v3A1.5 1.5 0 0 1 13 14.5 12.5 12.5 0 0 1 1.5 3 1.5 1.5 0 0 1 3 1.5z"/></svg>Prueba Voz IA</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -356,10 +356,10 @@
       <div class="scene__text span-5">
         <h1 id="hero-h">Agente de voz con IA para tu centralita</h1>
         <p class="hero__lead">Una persona atiende una llamada a la vez. Voz IA las atiende todas, las 24 horas, y crea la reserva o la cita en tu software de gestión.</p>
-        <!-- the demo slot: data-tel on every "Llamar a Voz IA" button takes the demo number (+34...).
+        <!-- the demo slot: data-tel on every "Prueba Voz IA" button takes the demo number (+34...).
              At the end of the scroll these two buttons grow into the large pair (scene.css, .is-end). -->
         <div class="btn-row scene__cta" id="probar">
-          <a class="btn btn--primary" href="#descargar" data-call data-tel=""><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h3l1.4 3.6-1.9 1.2a8 8 0 0 0 4.2 4.2l1.2-1.9 3.6 1.4v3A1.5 1.5 0 0 1 13 14.5 12.5 12.5 0 0 1 1.5 3 1.5 1.5 0 0 1 3 1.5z"/></svg>Llamar a Voz IA</a>
+          <a class="btn btn--primary" href="#descargar" data-call data-tel=""><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h3l1.4 3.6-1.9 1.2a8 8 0 0 0 4.2 4.2l1.2-1.9 3.6 1.4v3A1.5 1.5 0 0 1 13 14.5 12.5 12.5 0 0 1 1.5 3 1.5 1.5 0 0 1 3 1.5z"/></svg>Prueba Voz IA</a>
           <a class="btn btn--secondary" href="#simulador">Calcula tu beneficio</a>
         </div>
         <p class="demo-note" role="status" data-note></p>
@@ -662,7 +662,7 @@
           <div class="faq__item"><h3>¿Cuánto cuesta?</h3><p>Depende del volumen de llamadas. Te lo detallamos en la propuesta, junto al informe.</p></div>
       </div>
       <!-- the contact card closing the questions: a meeting to see the panel (meet.js opens the form in a dialog
-           and posts it to enviar-informe.php), WhatsApp and a call. The number: Nuberu's, from the footer. -->
+           and posts it to enviar-informe.php) and questions by WhatsApp. The number: Nuberu's, from the footer. -->
       <div class="faq-cta" id="reunion-cta">
         <div class="faq-cta__text">
           <h3>¿Quieres verlo en tu negocio?</h3>
@@ -670,8 +670,7 @@
         </div>
         <div class="faq-cta__btns">
           <button class="btn btn--primary" type="button" data-meet-open>Pedir reunión</button>
-          <a class="btn btn--secondary" href="https://wa.me/34627311876?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Voz%20IA" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="btn btn--secondary" href="tel:+34627311876">Llamar</a>
+          <a class="btn btn--secondary" href="https://wa.me/34627311876?text=Hola%2C%20tengo%20una%20duda%20sobre%20Voz%20IA" target="_blank" rel="noopener">Escríbenos tus dudas</a>
         </div>
       </div>
 

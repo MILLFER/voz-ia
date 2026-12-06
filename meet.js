@@ -8,7 +8,10 @@ if (dialog && form) {
   const say = (text) => { status.textContent = text; };
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  document.querySelectorAll('[data-meet-open]').forEach((btn) => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-meet-open]').forEach((btn) => btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    btn.closest('.nav')?.classList.remove('is-open');
+    document.body.classList.remove('nav-locked');
     say('');
     dialog.showModal();
     form.querySelector('input:not([type="hidden"])')?.focus();
