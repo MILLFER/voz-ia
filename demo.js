@@ -81,7 +81,16 @@ if (casePanel) {
   place();
 }
 
-// the floating header tightens once the page leaves the top
-const scrolled = () => document.documentElement.classList.toggle('nav-scrolled', scrollY > 10);
+// the floating header tightens once the page leaves the top, slides away while the page scrolls down
+// and comes back on the first scroll up
+let lastY = scrollY;
+const scrolled = () => {
+  const html = document.documentElement;
+  const y = scrollY;
+  html.classList.toggle('nav-scrolled', y > 10);
+  if (y < 120 || y < lastY - 4) html.classList.remove('nav-hidden');
+  else if (y > lastY + 4) html.classList.add('nav-hidden');
+  if (Math.abs(y - lastY) > 4) lastY = y;
+};
 addEventListener('scroll', scrolled, { passive: true });
 scrolled();

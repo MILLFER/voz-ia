@@ -79,7 +79,7 @@ if (scene) {
     busy.textContent = missed ? `${missed} llamadas sin atender` : '';
     timeA.textContent = mmss(134 + Math.round(60 * span(p, 0, ON)));
 
-    scene.style.setProperty('--zoom', (0.88 + 0.14 * ease(span(p, 0, 0.5))).toFixed(4));
+    scene.style.setProperty('--zoom', (0.88 + 0.1 * ease(span(p, 0, 0.5))).toFixed(4));
     const on = p < ON ? 0 : p < 0.43 ? span(p, ON, 0.41) : 1 - span(p, 0.45, B);
     scene.style.setProperty('--on', on.toFixed(3));
     scene.classList.toggle('is-b', p >= B);
