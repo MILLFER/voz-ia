@@ -140,24 +140,38 @@ html.scene-on .hero.scene > .scene__pin { position: sticky; top: 0; display: blo
   .count { margin-top: var(--s-4) !important; padding-top: var(--s-3); gap: var(--s-6); }
   .count p { grid-template-columns: auto auto; align-items: baseline; gap: var(--s-2); }
   .count b { font-size: 32px; }
+  /* a tablet stacks the words over the stage: the lead gives its room to the photograph */
+  .scene .hero__lead { display: none; }
+  .scene__cta { margin-top: var(--s-4) !important; }
 }
 @media (max-width: 639px) {
+  /* a phone: the words tighten so the photograph gets most of the screen; the calls around it would cover
+     its screen at this width, so they go, and the tally above and the phone's own screen tell the story */
+  .scene__grid { gap: var(--s-3); }
+  .scene h1 { font-size: clamp(30px, 8.4vw, 36px); }
   .scene .hero__lead { display: none; }
-  .scene__cta, .scene.is-end .scene__cta { grid-template-columns: calc(50% - 4px) calc(50% - 4px); gap: var(--s-2); margin-top: var(--s-4) !important; height: 60px; }
-  .scene__cta .btn { padding-inline: var(--s-2); font-size: 15px; }
-  .scene.is-end .scene__cta .btn { height: 60px; font-size: 17px; }
-  @media (max-width: 379px) { .scene__cta, .scene.is-end .scene__cta { grid-template-columns: minmax(0, 1fr); height: auto; } }
-  .ph { height: 100%; }
-  .ph__a, .ph__b, .ph__on { font-size: 2.6cqh; }
+  .scene__cta, .scene.is-end .scene__cta { grid-template-columns: calc(50% - 4px) calc(50% - 4px); gap: var(--s-2); margin-top: var(--s-3) !important; height: 52px; }
+  .scene__cta .btn { height: 44px; padding-inline: var(--s-2); font-size: 15px; }
+  .scene.is-end .scene__cta .btn { height: 52px; font-size: 16px; }
+  @media (max-width: 379px) { .scene__cta .btn, .scene.is-end .scene__cta .btn { font-size: 13.5px; padding-inline: 6px; } .scene__cta .btn .play { margin-right: 6px; } }
+  @media (max-width: 339px) { .scene__cta, .scene.is-end .scene__cta { grid-template-columns: minmax(0, 1fr); height: auto; } }
+  .scene__cta + .demo-note { margin-top: var(--s-1); min-height: 0; }
+  .count { margin-top: 0 !important; padding-top: var(--s-2); gap: var(--s-5); }
+  .count b { font-size: 26px; }
+  .count span { font-size: 13px; }
+  .nts { display: none; }
+  .ph { height: 100%; scale: 1; }
+  .ph__a, .ph__b, .ph__on { font-size: 2.5cqh; }
   .ph__head small { display: none; }
   .ph__sum { font-size: .85em; padding: .7em .6em; }
-  .nt { left: var(--mx, 50%); top: var(--my, 50%); width: 112px; grid-template-columns: 18px minmax(0, 1fr); gap: 6px; padding: 6px 7px; border-radius: 10px; font-size: 10px; }
-  .nt small { font-size: 9.5px; }
-  .nt > i { width: 18px; height: 18px; }
-  .nt > i::before { width: 9px; height: 9px; }
-  .nt.is-ok > i::before { font-size: 10px; }
-  .nt--wide { display: none; }
-  .nt.is-gone { left: 50%; top: 50%; }
+}
+/* a short screen: the call list keeps to what fits above the summary */
+@container (max-height: 520px) {
+  .ph__calls li:nth-child(n + 6) { display: none; }
+}
+@container (max-height: 400px) {
+  .ph__calls li:nth-child(n + 5) { display: none; }
+  .ph__holds p:nth-child(n + 3) { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nt, .nt > i::after, .ph__holds p.is-in { animation: none !important; }
