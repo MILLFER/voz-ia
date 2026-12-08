@@ -1,5 +1,5 @@
-// The benefit simulator. Voz IA takes every call, so the yearly saving = people on the phone x the share of
-// their day the role spends on calls x monthly cost of the role x 12. The share comes from the role:
+// The benefit simulator. Voz IA resolves 80 % of the calls, so the yearly saving = people on the phone x the
+// share of their day the role spends on calls x 80 % x monthly cost of the role x 12. The share comes from the role:
 // a call-centre agent lives on the phone, a receptionist splits the day, technical staff take calls between
 // other work (the range shown under the saving). Recovered calls = monthly calls x share lost today.
 // Yearly income recovered = recovered calls x average ticket x 12.
@@ -19,6 +19,8 @@ const ROLES = {
   2800: { name: 'Personal técnico', phone: 30, low: 20, high: 40 },
 };
 
+const IA = 80;   // share of the calls Voz IA resolves on its own, %
+
 const form = document.getElementById('sim-form');
 if (form) {
   const $ = (id) => document.getElementById(id);
@@ -34,9 +36,9 @@ if (form) {
     const phone = role.phone;
     const ticket = +f.get('ticket');
     const sector = SECTORS[f.get('sector')] || SECTORS.otro;
-    const year = (share) => staff * (share / 100) * cost * 12;
+    const year = (share) => staff * (share / 100) * (IA / 100) * cost * 12;
     const save = year(phone);
-    const fte = staff * (phone / 100);
+    const fte = staff * (phone / 100) * (IA / 100);
     const rec = (calls * lost) / 100;
     const rev = rec * ticket * 12;
 
@@ -52,10 +54,10 @@ if (form) {
     $('o-rec').textContent = num(Math.round(rec));
 
     // the figures the downloadable report (report.js, informe.html) is built from
-    form.dataset.sim = JSON.stringify({ sector: sector.name, role: role.name, calls, staff, lost, phone, cost, ticket,
+    form.dataset.sim = JSON.stringify({ sector: sector.name, role: role.name, calls, staff, lost, phone, ia: IA, cost, ticket,
       save, low: year(role.low), high: year(role.high), fte, rec, rev });
     $('f-sim').value = `${sector.name}; ${num(calls)} llamadas/mes; ${staff} personas; coste ${num(cost)} €/mes; ` +
-      `${lost} % perdidas; ${role.name}, ${phone} % de la jornada al teléfono; ahorro ${eur(save)}/año; ` +
+      `${lost} % perdidas; ${role.name}, ${phone} % de la jornada al teléfono; la IA resuelve el ${IA} %; ahorro ${eur(save)}/año; ` +
       `ticket medio ${num(ticket)} €; ingresos recuperados ${eur(rev)}/año`;
   };
 

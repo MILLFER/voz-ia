@@ -39,3 +39,8 @@ if (form) {
     }
   });
 }
+
+// "Recupera ese dinero" on the result card: the page scrolls to the study form, the name field takes the focus
+document.querySelector('[data-go-study]')?.addEventListener('click', () => {
+  setTimeout(() => document.getElementById('f-name')?.focus({ preventScroll: true }), 600);
+});

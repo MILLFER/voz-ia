@@ -34,11 +34,12 @@ $email = filter_var(field('email'), FILTER_VALIDATE_EMAIL);
 $simulacion = field('simulacion', 2000);
 $novedades = field('novedades') === 'si' ? 'Sí' : 'No';
 $franja = field('franja', 20);
+$auditoria = field('auditoria') === 'si' ? 'Sí' : 'No';
 
-// the report needs an email; the information request needs a phone to call back and an email
+// both need a phone to call back and an email
 $complete = $tipo === 'reunion'
     ? ($nombre !== '' && $empresa !== '' && $telefono !== '' && $email)
-    : ($nombre !== '' && $empresa !== '' && $email);
+    : ($nombre !== '' && $empresa !== '' && $telefono !== '' && $email);
 if (!$complete) {
     http_response_code(422);
     echo json_encode(['ok' => false]);
@@ -54,12 +55,13 @@ if ($tipo === 'reunion') {
         . "Email: $email\n"
         . "Le viene mejor: " . ($franja !== '' ? $franja : '-') . "\n";
 } else {
-    $subject = 'Nuevo informe Voz IA: ' . $empresa;
-    $body = "Una persona ha descargado el informe de beneficio de Voz IA.\n\n"
+    $subject = 'Estudio personalizado Voz IA: ' . $empresa;
+    $body = "Una persona pide su estudio personalizado gratis (llamada de 15 min) y ha descargado el informe.\n\n"
         . "Nombre: $nombre\n"
         . "Empresa: $empresa\n"
         . "Email: $email\n"
-        . "Teléfono: " . ($telefono !== '' ? $telefono : '-') . "\n"
+        . "Teléfono: $telefono\n"
+        . "Quiere la auditoría gratuita de llamadas: $auditoria\n"
         . "Quiere novedades: $novedades\n\n"
         . "Simulación:\n$simulacion\n";
 }

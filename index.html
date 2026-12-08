@@ -124,6 +124,13 @@
   .meet__close:hover { background: rgb(28 43 58 / .08); }
   .meet .form__status:empty { display: none; }
   .meet .field input[aria-invalid="true"] { border-color: #b3261e; }
+  /* the study form's head, its two choices, and the result card's button */
+  .sim__lead-head { display: grid; gap: var(--s-2); }
+  .sim__lead-head p { margin: 0; color: var(--muted); }
+  .sim__lead-checks { display: grid; gap: var(--s-3); max-width: 640px; }
+  .check--audit span b { font-weight: 600; }
+  .sim__lead-end { align-items: flex-end; }
+  .sim__out .sim__go { width: 100%; justify-content: center; }
   /* a section heading set as a title line and, under it, its grey line (#simulador, #puesta, #caso) */
   :is(#simulador, #puesta, #caso, #preguntas) .section-head { max-width: none; }
   :is(#simulador, #puesta, #caso, #preguntas) .section-head h2 > .muted { display: block; }
@@ -493,21 +500,26 @@
             <div class="sim__tile"><p class="t-small muted">Puestos liberados</p><p class="t-stat" id="o-fte">3,1</p></div>
           </div>
           <p class="t-small muted">Cifras orientativas.</p>
+          <div class="btn-row"><a class="btn btn--primary sim__go" href="#descargar" data-go-study>Recupera ese dinero</a></div>
         </div>
       </div>
       <!-- THE REPORT FORM, under the simulator: report.js opens the downloadable report (informe.html) with these
            figures, and the form posts the lead to data-endpoint (enviar-informe.php emails it to info@nuberutec.com) -->
       <form class="form sim__lead" id="descargar" method="post" action="enviar-informe.php" data-endpoint="enviar-informe.php" data-report
-            data-sent="Tu informe está listo en la pestaña nueva. Te escribimos en menos de 24 h laborables."
+            data-sent="Tu informe está listo en la pestaña nueva. Un especialista te llama en menos de 24 h laborables para revisar tus cifras."
             data-failed="Tu informe está listo en la pestaña nueva, pero no hemos podido recibir tus datos. Escríbenos a info@nuberutec.com."
             data-fix="Revisa los campos marcados." novalidate>
-        <h3 class="sim__lead-title">Descarga tu informe con estas cifras</h3>
+        <div class="sim__lead-head">
+          <h3 class="sim__lead-title">Recibe tu estudio personalizado gratis</h3>
+          <p>Un especialista revisa tus cifras contigo en una llamada de 15 minutos y te enviamos el informe.</p>
+        </div>
         <div class="sim__lead-fields">
           <div class="field"><label for="f-name">Nombre</label>
             <input id="f-name" name="nombre" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Escribe tu nombre.</p></div>
-          <div class="field"><label for="f-tel">Teléfono (opcional)</label>
-            <input id="f-tel" name="telefono" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="f-tel">Teléfono</label>
+            <input id="f-tel" name="telefono" type="tel" autocomplete="tel" required aria-describedby="f-tel-err">
+            <p class="field__error" id="f-tel-err" hidden>Escribe tu teléfono para que podamos llamarte.</p></div>
           <div class="field"><label for="f-email">Email</label>
             <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
             <p class="field__error" id="f-email-err" hidden>Escribe un email con @, como nombre@empresa.es.</p></div>
@@ -519,11 +531,14 @@
         <!-- a field people never see: a bot that fills it is ignored by enviar-informe.php -->
         <div class="sim__trap" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
         <div class="sim__lead-end">
-          <label class="check"><input type="checkbox" name="novedades" value="si">Quiero recibir por email novedades y casos de Nuberu. Puedo darme de baja cuando quiera.</label>
-          <button class="btn btn--primary" type="submit">Descargar mi informe</button>
+          <div class="sim__lead-checks">
+            <label class="check check--audit"><input type="checkbox" name="auditoria" value="si"><span><b>Quiero también una auditoría gratuita de mis llamadas:</b> analizamos una semana de llamadas reales de tu negocio y te decimos cuántas se pierden y qué resolvería Voz IA.</span></label>
+            <label class="check"><input type="checkbox" name="novedades" value="si">Quiero recibir por email novedades y casos de Nuberu. Puedo darme de baja cuando quiera.</label>
+          </div>
+          <button class="btn btn--primary" type="submit">Quiero mi estudio gratis</button>
         </div>
         <p class="form__status" role="status" data-form-status></p>
-        <p class="form__legal">Nuberutec S.L. usará tus datos para preparar tu informe y tu propuesta y contactarte sobre ellos, a petición tuya. Más información y tus derechos en la <a class="link" href="https://nuberutec.com/privacy-policy">política de privacidad</a>.</p>
+        <p class="form__legal">Nuberutec S.L. usará tus datos para preparar tu estudio, tu informe y, si la pides, la auditoría, y contactarte sobre ellos, a petición tuya. Más información y tus derechos en la <a class="link" href="https://nuberutec.com/privacy-policy">política de privacidad</a>.</p>
       </form>
     </div>
   </section>
