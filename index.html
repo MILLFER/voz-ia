@@ -41,9 +41,6 @@
 }
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/chat/fragment.css">
-<link rel="stylesheet" href="assets/ui/voice/fragment.css">
 <link rel="stylesheet" href="assets/layout/demo.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
 <link rel="stylesheet" href="scene.css">
@@ -65,7 +62,9 @@
   html main > section.section:not(.hero) { height: auto; min-height: 0; padding: clamp(32px, 2.5vw + 16px, 56px) 0; }
   main > section.section .section-head { margin-bottom: clamp(24px, 1.5vw + 12px, 40px); }
   main > section.section > .wrap { height: auto; }
-  footer.closing { height: auto; min-height: 0; padding: var(--s-8) 0 var(--s-6); }
+  footer.closing { height: auto; min-height: 0; padding: var(--s-8) 0 0; overflow: hidden; }
+  .foot__mark { margin-top: var(--s-7); height: clamp(64px, 13.5vw, 196px); overflow: hidden; pointer-events: none; user-select: none; }
+  .foot__mark svg { display: block; width: 100%; height: auto; color: color-mix(in oklab, var(--ink) 7%, var(--bg)); }
   footer.closing > .wrap { height: auto; display: block; }
   #llamada .app { flex: none; height: min(600px, 68vh); }
   @media (max-width: 639px) { #llamada .app { height: auto; } }
@@ -370,7 +369,6 @@
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="#simulador">Simulador</a></div>
       <div class="nav__item"><a class="nav__link" href="#caso">Caso de éxito</a></div>
-      <div class="nav__item"><a class="nav__link" href="#llamada">Consola</a></div>
       <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
       <div class="nav__item"><a class="nav__link" href="#reunion-cta" data-meet-open>Solicitar información</a></div>
     </nav>
@@ -571,81 +569,6 @@
     </div>
   </section>
 
-  <!-- APP-FRAME: the product big. The real call audio and its transcript (the developer's file) go into this
-       section later as a player above the window; until then the window shows the call as text. -->
-  <section class="section" id="llamada" aria-labelledby="llamada-h">
-    <div class="wrap">
-      <div class="grid">
-        <h2 class="span-5" id="llamada-h">La consola de llamadas de Voz IA</h2>
-      </div>
-      <div class="ui app fill" role="img" aria-label="La lista de llamadas de hoy junto a la transcripción de una cita creada en la agenda" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="Entrando" data-work="Atendiendo" data-done="Resuelta">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">Voz IA <i>/</i> <b>Llamadas</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Buscar</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Hoy<em>318</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Resueltas<em>264</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>A tu equipo<em>54</em></span>
-                <span class="ui-win__label">Líneas</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Centralita</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Noche</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Llamante</span><span>Motivo</span><span>Estado</span><span>Hora</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">CH</span><span class="ui-win__who">Cliente habitual</span><span class="ui-win__sub">Cita para el jueves</span><span class="ui-win__st" data-st>Entrando</span><span class="ui-win__age">14:58</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">CN</span><span class="ui-win__who">Cliente nuevo</span><span class="ui-win__sub">Reserva para dos, viernes</span><span class="ui-win__st" data-st>Entrando</span><span class="ui-win__age">14:56</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CN</span><span class="ui-win__who">Cliente nuevo</span><span class="ui-win__sub">¿A qué hora abrís?</span><span class="ui-win__st is-done" data-st>Resuelta</span><span class="ui-win__age">14:51</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">CH</span><span class="ui-win__who">Cliente habitual</span><span class="ui-win__sub">Queja por un cobro</span><span class="ui-win__st is-you" data-st>A tu equipo</span><span class="ui-win__age">14:47</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CH</span><span class="ui-win__who">Cliente habitual</span><span class="ui-win__sub">Anular la cita de mañana</span><span class="ui-win__st is-done" data-st>Resuelta</span><span class="ui-win__age">14:40</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">CN</span><span class="ui-win__who">Cliente nuevo</span><span class="ui-win__sub">Cambiar la hora de la reserva</span><span class="ui-win__st is-done" data-st>Resuelta</span><span class="ui-win__age">14:33</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">CH</span><span class="ui-win__who">Cliente habitual</span><span class="ui-win__sub">Confirmar una cita</span><span class="ui-win__st is-done" data-st>Resuelta</span><span class="ui-win__age">14:26</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">CH</span><span class="ui-win__who">Cliente habitual</span><span class="ui-win__sub">Quiere hablar con una persona</span><span class="ui-win__st is-you" data-st>A tu equipo</span><span class="ui-win__age">14:19</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">CN</span><span class="ui-win__who">Cliente nuevo</span><span class="ui-win__sub">Primera cita</span><span class="ui-win__st is-done" data-st>Resuelta</span><span class="ui-win__age">14:12</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CH</span><span class="ui-win__who">Cliente habitual</span><span class="ui-win__sub">Consultar un pedido</span><span class="ui-win__st is-done" data-st>Resuelta</span><span class="ui-win__age">14:05</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="ui ui-panel ui-chat" data-ui="chat">
-            <div class="ui-head">
-              <span class="ui-agent" aria-hidden="true"></span>
-              <div class="ui-title">Voz IA</div>
-              <span class="ui-chat__online">En llamada</span>
-              <span class="ui-spacer"></span>
-            </div>
-            <div class="ui-chat__body">
-              <div class="ui-chat__day">Hoy, 14:58 · 1:12</div>
-              <div class="ui-msg ui-msg--bot">
-                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                <span class="ui-msg__col"><span class="ui-chat__answer">Hola, le atiende un asistente de inteligencia artificial. ¿En qué le puedo ayudar?</span></span>
-              </div>
-              <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Quería pedir una cita para el jueves por la mañana.</span></div>
-              <div class="ui-msg ui-msg--bot" data-chat-a>
-                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                <span class="ui-msg__col">
-                  <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="ui-chat__answer">Hecho. Tiene cita <b>el jueves a las 10:30</b> y queda anotada en la agenda.</span>
-                  <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Cita creada en la agenda</span></span>
-                </span>
-              </div>
-              <div class="ui-msg ui-msg--me"><span class="ui-msg__text">Perfecto, gracias.</span></div>
-            </div>
-            <div class="ui-chat__input"><span class="ui-chat__ph">Transcripción en directo</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- STEPS: three real steps -->
   <section class="section" id="puesta" style="--hm: 2" aria-labelledby="puesta-h">
     <div class="wrap">
@@ -763,7 +686,7 @@
           <p class="foot__colab-note">Proyecto desarrollado por Nuberutec S.L. cofinanciado por el Ayuntamiento de Gijón a través de Gijón Impulsa en el marco del programa de Incentivos Impulsa - Subvenciones al Emprendimiento e Innovación, Línea I Aceleración de Proyectos.</p>
         </div>
         <div class="span-2 footer__col"><h3>Navegación</h3><ul>
-          <li><a href="#simulador">Simulador</a></li><li><a href="#caso">Caso de éxito</a></li><li><a href="#llamada">Consola</a></li>
+          <li><a href="#simulador">Simulador</a></li><li><a href="#caso">Caso de éxito</a></li>
           <li><a href="#puesta">Puesta en marcha</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Legal</h3><ul>
           <li><a href="https://nuberutec.com/legal">Información de la empresa</a></li>
@@ -778,6 +701,8 @@
         <span>&copy; 2026 Nuberutec S.L.</span>
         <span class="foot__pay">Pago seguro con tarjeta (pasarela cifrada): <img src="media/pay/visa.svg" alt="Visa" width="40" height="13"> <img src="media/pay/mastercard.svg" alt="Mastercard" width="32" height="25"></span>
       </div>
+      <!-- the brand set large at the foot, in a shade of the paper and cut by the page's edge -->
+      <div class="foot__mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="339 1300 1409 258" aria-hidden="true" focusable="false"><g transform="translate(0.000000,3072.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"> <path d="M15153 17670 c-154 -17 -321 -78 -458 -165 -79 -51 -221 -193 -273 -275 -53 -81 -108 -187 -102 -194 3 -2 80 -8 171 -12 l166 -7 30 55 c38 66 121 159 178 198 157 108 382 159 585 134 324 -40 536 -212 629 -509 12 -38 26 -84 32 -101 5 -17 9 -50 9 -73 l0 -43 43 6 c93 15 322 18 377 6 213 -47 328 -102 413 -194 45 -50 95 -141 118 -216 18 -61 20 -89 17 -232 l-3 -163 -42 -87 c-81 -171 -204 -263 -433 -325 -44 -12 -170 -17 -645 -23 -324 -4 -598 -8 -607 -9 -16 -1 -18 -14 -18 -131 l0 -130 628 0 c577 0 637 2 733 19 166 31 287 82 405 173 77 59 84 65 158 163 73 96 107 163 146 285 32 100 33 112 33 256 -1 180 -15 249 -80 394 -18 41 -98 167 -119 187 -7 8 -19 22 -26 31 -23 32 -144 129 -205 164 -129 76 -287 120 -485 133 -54 4 -101 12 -106 19 -5 6 -28 47 -52 91 -151 285 -389 471 -715 560 -70 19 -386 29 -502 15z"/> <path d="M8640 17375 c-47 -11 -175 -44 -378 -98 -84 -23 -83 -33 10 -67 77 -28 107 -55 118 -106 5 -22 10 -424 10 -905 l0 -867 23 -14 c28 -19 164 -71 237 -92 93 -26 319 -35 491 -20 149 14 191 23 298 63 116 44 259 171 328 293 23 40 56 116 74 168 30 92 31 101 32 270 0 201 -7 237 -80 388 -61 129 -143 212 -274 276 -84 41 -105 47 -201 56 -124 12 -263 -1 -340 -31 -69 -27 -158 -73 -197 -103 -19 -14 -39 -26 -43 -26 -4 0 -8 187 -8 415 l0 415 -22 -1 c-13 -1 -48 -7 -78 -14z m558 -890 c66 -20 117 -49 166 -94 51 -48 81 -96 119 -194 31 -81 32 -84 31 -252 0 -158 -2 -176 -28 -255 -58 -177 -150 -278 -300 -330 -137 -47 -341 -3 -420 90 l-26 32 0 448 0 448 46 41 c65 57 136 79 260 80 64 1 119 -5 152 -14z"/> <path d="M3445 17351 c-7 -13 22 -41 43 -41 39 -1 147 -66 174 -105 55 -78 58 -124 58 -893 0 -596 -2 -708 -16 -781 -19 -99 -52 -171 -91 -199 -33 -23 -120 -62 -138 -62 -14 0 -41 -28 -34 -35 8 -8 697 -13 709 -5 16 10 5 40 -14 40 -28 0 -124 52 -159 85 -41 39 -70 127 -86 256 -15 115 -15 1359 -1 1359 6 0 138 -129 293 -287 640 -652 1423 -1438 1437 -1443 8 -3 51 -6 95 -5 l80 0 6 850 c6 800 14 1018 37 1048 5 7 12 24 16 39 8 35 82 98 143 122 57 23 73 34 73 52 0 12 -60 14 -354 14 -236 0 -357 -4 -361 -10 -9 -15 14 -40 36 -40 38 0 130 -53 163 -94 51 -62 56 -77 72 -203 11 -90 14 -250 14 -690 0 -503 -2 -573 -15 -573 -8 0 -15 4 -15 8 0 15 -191 212 -520 536 -179 176 -493 488 -697 693 l-373 373 -284 0 c-163 0 -287 -4 -291 -9z"/> <path d="M12195 16725 c-88 -24 -258 -67 -304 -76 -84 -17 -121 -30 -121 -42 0 -7 25 -26 55 -41 30 -16 65 -40 77 -53 l23 -25 0 -536 c0 -612 7 -565 -90 -648 -55 -46 -69 -80 -32 -78 9 0 163 1 342 2 l325 2 0 24 c0 17 -9 27 -32 36 -58 23 -96 59 -125 117 l-28 58 0 355 0 355 29 59 c34 69 94 133 149 160 53 25 144 23 197 -4 46 -24 132 -79 170 -109 45 -37 54 -29 46 47 -3 37 -9 142 -13 235 l-6 167 -41 0 c-185 0 -402 -119 -487 -266 -17 -30 -35 -54 -40 -54 -5 0 -9 70 -9 165 0 186 7 175 -85 150z"/> <path d="M10760 16715 c-145 -26 -222 -60 -348 -153 -239 -177 -338 -501 -252 -829 36 -141 83 -227 175 -318 158 -159 298 -214 545 -215 206 0 320 43 482 182 104 89 229 265 215 302 -10 27 -25 19 -101 -53 -134 -127 -221 -162 -417 -169 -136 -4 -158 0 -285 58 -78 35 -188 140 -222 210 -30 62 -62 193 -62 251 0 87 -53 79 547 79 l534 0 -7 88 c-24 326 -227 536 -552 571 -125 13 -156 13 -252 -4z m238 -142 c106 -50 202 -211 202 -338 l0 -52 -332 -6 c-234 -4 -336 -3 -345 5 -14 11 -12 35 9 133 28 128 134 245 253 276 45 12 172 1 213 -18z"/> <path d="M6665 16690 c-27 -5 -143 -9 -257 -9 -115 -1 -208 -4 -208 -8 0 -16 17 -32 73 -67 47 -30 63 -48 88 -99 l32 -62 2 -445 c3 -501 1 -488 80 -610 52 -81 73 -100 155 -141 81 -41 219 -57 362 -42 131 14 295 86 419 184 20 16 42 29 47 29 6 0 14 -21 18 -47 17 -119 55 -139 279 -149 225 -9 291 11 198 61 -20 11 -54 44 -77 74 l-41 54 -6 601 c-4 331 -7 616 -8 634 l-1 32 -280 0 c-240 0 -280 -2 -280 -15 0 -8 28 -28 62 -45 80 -40 85 -44 110 -99 31 -67 38 -193 31 -599 l-6 -353 -34 -28 c-46 -38 -132 -79 -212 -102 -141 -40 -287 -13 -368 68 -86 86 -83 57 -83 661 l0 532 -22 -1 c-13 -1 -45 -5 -73 -9z"/> <path d="M13490 16690 c-30 -5 -144 -8 -252 -9 -231 -1 -245 -10 -122 -71 50 -25 87 -64 105 -110 10 -27 15 -145 19 -500 6 -502 3 -468 61 -586 32 -63 102 -127 185 -170 l76 -38 166 0 c134 0 177 4 217 18 84 30 247 114 303 156 29 22 57 40 62 40 6 0 10 -14 10 -31 0 -48 29 -98 73 -127 39 -26 44 -27 237 -30 117 -3 205 0 215 5 15 9 13 14 -21 39 -64 46 -111 101 -128 146 -12 36 -15 140 -19 646 -3 332 -9 607 -13 610 -5 4 -125 6 -266 4 -249 -3 -258 -3 -258 -22 0 -13 17 -31 51 -51 63 -39 95 -89 114 -179 12 -59 14 -137 8 -466 l-6 -395 -36 -27 c-137 -105 -326 -147 -466 -103 -79 25 -124 64 -163 144 l-32 67 0 433 c0 239 -3 475 -6 525 -8 104 2 98 -114 82z"/> </g></svg></div>
     </div>
   </div>
 </footer>
