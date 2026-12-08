@@ -50,25 +50,6 @@ if (scene) {
   let speaking = false;
   let last = -1;
 
-  // a phone has no room beside the phone for the calls: they come down over its top as notifications,
-  // the newest first, at most three while they ring out and two once Voz IA answers them
-  const stacked = matchMedia('(max-width: 639px)');
-  const phone = $('.ph');
-  function stack(p) {
-    if (!stacked.matches) {
-      calls.forEach((el) => { el.classList.remove('is-off'); el.style.order = ''; });
-      return;
-    }
-    const live = calls
-      .map((el, i) => ({ el, t: Math.max(p >= RING(i) ? RING(i) : -1, p >= OK_AT[i] ? OK_AT[i] : -1) }))
-      .filter((e) => e.t >= 0 && !e.el.classList.contains('is-gone'))
-      .sort((a, b) => b.t - a.t);
-    calls.forEach((el) => el.classList.add('is-off'));
-    // a short phone (under 520px) keeps two, so the call on its screen stays in sight
-    const room = p >= ON || phone.offsetHeight < 520 ? 2 : 3;
-    live.slice(0, room).forEach((e, k) => { e.el.style.order = k; e.el.classList.remove('is-off'); });
-  }
-
   function render(p) {
     if (p === last) return;
     last = p;
@@ -89,7 +70,6 @@ if (scene) {
       const text = done ? `Atendida · ${small.dataset.b}` : miss ? `Llamada perdida · ${small.dataset.a}` : 'Llamada entrante';
       if (small.textContent !== text) small.textContent = text;
     });
-    stack(p);
     okEl.textContent = ok;
     okLabel.textContent = ok === 1 ? 'atendida' : 'atendidas';
     missEl.textContent = missed;
@@ -138,7 +118,6 @@ if (scene) {
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue);
-    stacked.addEventListener('change', () => { last = -1; queue(); });
     update();
     new IntersectionObserver(([e]) => {
       const was = visible;
