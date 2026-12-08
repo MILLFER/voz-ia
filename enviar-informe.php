@@ -34,7 +34,6 @@ $email = filter_var(field('email'), FILTER_VALIDATE_EMAIL);
 $simulacion = field('simulacion', 2000);
 $novedades = field('novedades') === 'si' ? 'Sí' : 'No';
 $franja = field('franja', 20);
-$auditoria = field('auditoria') === 'si' ? 'Sí' : 'No';
 
 // both need a phone to call back and an email
 $complete = $tipo === 'reunion'
@@ -61,7 +60,6 @@ if ($tipo === 'reunion') {
         . "Empresa: $empresa\n"
         . "Email: $email\n"
         . "Teléfono: $telefono\n"
-        . "Quiere la auditoría gratuita de llamadas: $auditoria\n"
         . "Quiere novedades: $novedades\n\n"
         . "Simulación:\n$simulacion\n";
 }

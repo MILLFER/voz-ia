@@ -63,8 +63,8 @@
   main > section.section .section-head { margin-bottom: clamp(24px, 1.5vw + 12px, 40px); }
   main > section.section > .wrap { height: auto; }
   footer.closing { height: auto; min-height: 0; padding: var(--s-8) 0 0; overflow: hidden; }
-  .foot__mark { margin-top: var(--s-7); height: clamp(64px, 13.5vw, 196px); overflow: hidden; pointer-events: none; user-select: none; }
-  .foot__mark svg { display: block; width: 100%; height: auto; color: color-mix(in oklab, var(--ink) 7%, var(--bg)); }
+  .foot__mark { margin-top: var(--s-6); height: clamp(30px, 4.2vw, 62px); overflow: hidden; pointer-events: none; user-select: none; }
+  .foot__mark svg { display: block; width: min(420px, 60%); height: auto; margin-inline: auto; color: color-mix(in oklab, var(--ink) 7%, var(--bg)); }
   footer.closing > .wrap { height: auto; display: block; }
   #llamada .app { flex: none; height: min(600px, 68vh); }
   @media (max-width: 639px) { #llamada .app { height: auto; } }
@@ -127,7 +127,6 @@
   .sim__lead-head { display: grid; gap: var(--s-2); }
   .sim__lead-head p { margin: 0; color: var(--muted); }
   .sim__lead-checks { display: grid; gap: var(--s-3); max-width: 640px; }
-  .check--audit span b { font-weight: 600; }
   .sim__lead-end { align-items: flex-end; }
   .sim__out .sim__go { width: 100%; justify-content: center; }
   /* a section heading set as a title line and, under it, its grey line (#simulador, #puesta, #caso) */
@@ -370,7 +369,7 @@
       <div class="nav__item"><a class="nav__link" href="#simulador">Simulador</a></div>
       <div class="nav__item"><a class="nav__link" href="#caso">Caso de éxito</a></div>
       <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
-      <div class="nav__item"><a class="nav__link" href="#reunion-cta" data-meet-open>Solicitar información</a></div>
+      <div class="nav__item"><a class="nav__link" href="#reunion-cta">Solicitar información</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="#descargar" data-call data-tel=""><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h3l1.4 3.6-1.9 1.2a8 8 0 0 0 4.2 4.2l1.2-1.9 3.6 1.4v3A1.5 1.5 0 0 1 13 14.5 12.5 12.5 0 0 1 1.5 3 1.5 1.5 0 0 1 3 1.5z"/></svg>Prueba Voz IA</a>
@@ -530,13 +529,12 @@
         <div class="sim__trap" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
         <div class="sim__lead-end">
           <div class="sim__lead-checks">
-            <label class="check check--audit"><input type="checkbox" name="auditoria" value="si"><span><b>Quiero también una auditoría gratuita de mis llamadas:</b> analizamos una semana de llamadas reales de tu negocio y te decimos cuántas se pierden y qué resolvería Voz IA.</span></label>
             <label class="check"><input type="checkbox" name="novedades" value="si">Quiero recibir por email novedades y casos de Nuberu. Puedo darme de baja cuando quiera.</label>
           </div>
           <button class="btn btn--primary" type="submit">Quiero mi estudio gratis</button>
         </div>
         <p class="form__status" role="status" data-form-status></p>
-        <p class="form__legal">Nuberutec S.L. usará tus datos para preparar tu estudio, tu informe y, si la pides, la auditoría, y contactarte sobre ellos, a petición tuya. Más información y tus derechos en la <a class="link" href="https://nuberutec.com/privacy-policy">política de privacidad</a>.</p>
+        <p class="form__legal">Nuberutec S.L. usará tus datos para preparar tu estudio y tu informe y contactarte sobre ellos, a petición tuya. Más información y tus derechos en la <a class="link" href="https://nuberutec.com/privacy-policy">política de privacidad</a>.</p>
       </form>
     </div>
   </section>
