@@ -128,7 +128,9 @@
   .sim__lead-head p { margin: 0; color: var(--muted); }
   .sim__lead-checks { display: grid; gap: var(--s-3); max-width: 640px; }
   .sim__lead-end { align-items: flex-end; }
-  .sim__out .sim__go { width: 100%; justify-content: center; }
+  /* the study form's button in the brand lime */
+  #simulador .sim__send { background: #dfecc6; border-color: #dfecc6; color: #1c2b3a; }
+  #simulador .sim__send:hover { background: #cfe2ad; border-color: #cfe2ad; }
   /* a section heading set as a title line and, under it, its grey line (#simulador, #puesta, #caso) */
   :is(#simulador, #puesta, #caso, #preguntas) .section-head { max-width: none; }
   :is(#simulador, #puesta, #caso, #preguntas) .section-head h2 > .muted { display: block; }
@@ -497,7 +499,6 @@
             <div class="sim__tile"><p class="t-small muted">Puestos liberados</p><p class="t-stat" id="o-fte">3,1</p></div>
           </div>
           <p class="t-small muted">Cifras orientativas.</p>
-          <div class="btn-row"><a class="btn btn--primary sim__go" href="#descargar" data-go-study>Recupera ese dinero</a></div>
         </div>
       </div>
       <!-- THE REPORT FORM, under the simulator: report.js opens the downloadable report (informe.html) with these
@@ -531,7 +532,7 @@
           <div class="sim__lead-checks">
             <label class="check"><input type="checkbox" name="novedades" value="si">Quiero recibir por email novedades y casos de Nuberu. Puedo darme de baja cuando quiera.</label>
           </div>
-          <button class="btn btn--primary" type="submit">Quiero mi estudio gratis</button>
+          <button class="btn btn--primary sim__send" type="submit">Recupera ese dinero</button>
         </div>
         <p class="form__status" role="status" data-form-status></p>
         <p class="form__legal">Nuberutec S.L. usará tus datos para preparar tu estudio y tu informe y contactarte sobre ellos, a petición tuya. Más información y tus derechos en la <a class="link" href="https://nuberutec.com/privacy-policy">política de privacidad</a>.</p>
