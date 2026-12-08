@@ -177,7 +177,14 @@ html.scene-on .hero.scene > .scene__pin { position: sticky; top: 0; display: blo
   .count { margin-top: 0 !important; padding-top: var(--s-2); gap: var(--s-5); }
   .count b { font-size: 26px; }
   .count span { font-size: 13px; }
-  .nts { display: none; }
+  /* the calls around the phone become round badges in the two side gutters (the phone stands between
+     them), so they ring, turn red, then lime, without covering its screen */
+  .nt { left: var(--mx, 50%); top: var(--my, 50%); width: 34px; height: 34px; padding: 0; display: block; border-radius: 50%; }
+  .nt > p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nt > i { display: block; width: 100%; height: 100%; }
+  .nt > i::before { width: 15px; height: 15px; }
+  .nt.is-ok > i::before { font-size: 15px; }
+  .nt--wide { display: none; }
   .ph { height: 100%; scale: 1; }
   .ph__a, .ph__b, .ph__on { font-size: 2.5cqh; }
   .ph__head small { display: none; }

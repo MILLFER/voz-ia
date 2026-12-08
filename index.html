@@ -68,7 +68,7 @@
   footer.closing { height: auto; min-height: 0; padding: var(--s-8) 0 var(--s-6); }
   footer.closing > .wrap { height: auto; display: block; }
   #llamada .app { flex: none; height: min(600px, 68vh); }
-  @media (max-width: 639px) { #llamada .app { height: 460px; } }
+  @media (max-width: 639px) { #llamada .app { height: auto; } }
   /* the report form under the simulator: four fields in a row, the consent and the button on one line */
   .form.sim__lead { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); max-width: none; }
   .form.sim__lead > * { grid-column: 1 / -1; margin: 0; }
@@ -174,8 +174,9 @@
   .dg-play.dg-play--panel:hover { translate: -50% -2px; }
   /* a phone stacks the diagram (call, Voz IA, the three results): the button sits to the left of the node */
   @media (max-width: 639px) {
-    .dg-play { top: 50%; bottom: auto; left: auto; right: calc(100% + 10px); translate: 0 -50%; width: 118px; white-space: normal; text-align: left; line-height: 1.25; padding: 8px 12px; border-radius: 14px; font-size: 12px; }
-    .dg-play:hover { translate: 0 calc(-50% - 2px); }
+    .dg-play.dg-play--panel { top: auto; bottom: 18px; left: 18px; translate: none; font-size: 12px; gap: 7px; padding: 6px 12px 6px 6px; }
+    [data-case-call] .dg-play svg.play { width: 10px; height: 10px; padding: 6px; }
+    .dg-play.dg-play--panel:hover { translate: 0 -2px; }
   }
   /* the footer: the company, the co-funding note, the main site's links */
   .foot__addr { font-style: normal; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
@@ -267,10 +268,12 @@
     .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
     .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
   }
+  /* a phone: the list of calls (its first rows, faded at the foot) over the open call, both whole */
   @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
+    .app.ui { grid-template-rows: auto auto; }
+    .app > .app__pane--list { max-height: 214px; }
+    .app > .app__pane--list::after { display: block; }
+    .app .ui-win__cols { display: none; }
   }
 
   /* the tab screens and the step panels: one drawn card each, on the lit ground */
@@ -304,7 +307,19 @@
   .sim__tile p { margin: 0; }
   .sim__tile .t-stat { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: clamp(24px, 1.2vw + 12px, 32px); white-space: nowrap; }
   @media (max-width: 1023px) { .sim__out { margin-top: var(--s-6); } }
-  @media (max-width: 639px) { .sim__in { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } .sim__out { padding: var(--s-5); margin-top: var(--s-7); } }
+  /* a phone: the controls tighten (rows of 64px instead of 96px), the result follows close under them */
+  @media (max-width: 639px) {
+    .sim__in { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+    .sim__in legend { margin-bottom: 6px; }
+    .sim__chips { gap: 6px; }
+    .sim__chips span { min-height: 38px; padding: 0 var(--s-2); font-size: 13px; }
+    .sim__range label { font-size: 14px; }
+    .sim__range input { height: 30px; }
+    .sim__out { padding: var(--s-5); margin-top: var(--s-5); gap: var(--s-3); }
+    .sim__tile { padding: var(--s-3); }
+    .sim__tile .t-stat { font-size: 24px; }
+    .form.sim__lead { margin-top: var(--s-5); padding-top: var(--s-4); }
+  }
 
   @media (min-width: 640px) and (max-width: 1023px) { #puesta, #simulador, #caso, #preguntas { --h: 2; } }
 
@@ -314,7 +329,7 @@
   .facts-rows li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
   .facts-rows b { display: block; font-weight: 500; }
   .facts-rows span { color: var(--ink); font-size: var(--t-body); }
-  @media (max-width: 639px) { #caso .panel { --p-h: 220px; background: var(--p-surface); } #caso .dg-cap:not(.dg-cap--in) .dg-cap__l { color: var(--p-ink); } .facts-rows { margin-top: var(--s-4); } .facts-rows li { padding: var(--s-2) 0; } }
+  @media (max-width: 639px) { #caso .panel { --p-h: 280px; background: var(--p-surface); } #caso .dg-cap:not(.dg-cap--in) .dg-cap__l { color: var(--p-ink); } .facts-rows { margin-top: var(--s-4); } .facts-rows li { padding: var(--s-2) 0; } }
 
   /* the report: the simulation the visitor sent, beside the form */
   .form .check { display: flex; gap: var(--s-3); align-items: flex-start; font-size: var(--t-small); line-height: 1.5; }
@@ -407,14 +422,14 @@
           </div>
         </div>
         <div class="nts" aria-hidden="true">
-          <div class="nt" style="--x:9%;--y:9%;--mx:14.5%;--my:8%"><i></i><p>Cliente nuevo<small data-a="08:02" data-b="Cita el jueves, 10:30"></small></p></div>
-          <div class="nt" style="--x:91%;--y:13%;--mx:85.5%;--my:20%"><i></i><p>Cliente habitual<small data-a="08:03" data-b="Reserva anulada"></small></p></div>
-          <div class="nt" style="--x:15%;--y:25%;--mx:14.5%;--my:32%"><i></i><p>Cliente habitual<small data-a="08:05" data-b="Cita cambiada a las 18:00"></small></p></div>
-          <div class="nt" style="--x:85%;--y:29%;--mx:85.5%;--my:44%"><i></i><p>Cliente nuevo<small data-a="08:06" data-b="Reserva para mañana"></small></p></div>
-          <div class="nt" style="--x:7%;--y:41%;--mx:14.5%;--my:56%"><i></i><p>Cliente habitual<small data-a="08:08" data-b="Consulta resuelta"></small></p></div>
-          <div class="nt" style="--x:93%;--y:45%;--mx:85.5%;--my:68%"><i></i><p>Cliente nuevo<small data-a="08:09" data-b="Pasada a tu equipo"></small></p></div>
-          <div class="nt" style="--x:16%;--y:57%;--mx:14.5%;--my:80%"><i></i><p>Cliente habitual<small data-a="08:11" data-b="Reserva creada, 09:40"></small></p></div>
-          <div class="nt" style="--x:84%;--y:61%;--mx:85.5%;--my:92%"><i></i><p>Cliente nuevo<small data-a="08:12" data-b="Primera cita, lunes 9:00"></small></p></div>
+          <div class="nt" style="--x:9%;--y:9%;--mx:7%;--my:8%"><i></i><p>Cliente nuevo<small data-a="08:02" data-b="Cita el jueves, 10:30"></small></p></div>
+          <div class="nt" style="--x:91%;--y:13%;--mx:93%;--my:20%"><i></i><p>Cliente habitual<small data-a="08:03" data-b="Reserva anulada"></small></p></div>
+          <div class="nt" style="--x:15%;--y:25%;--mx:7%;--my:32%"><i></i><p>Cliente habitual<small data-a="08:05" data-b="Cita cambiada a las 18:00"></small></p></div>
+          <div class="nt" style="--x:85%;--y:29%;--mx:93%;--my:44%"><i></i><p>Cliente nuevo<small data-a="08:06" data-b="Reserva para mañana"></small></p></div>
+          <div class="nt" style="--x:7%;--y:41%;--mx:7%;--my:56%"><i></i><p>Cliente habitual<small data-a="08:08" data-b="Consulta resuelta"></small></p></div>
+          <div class="nt" style="--x:93%;--y:45%;--mx:93%;--my:68%"><i></i><p>Cliente nuevo<small data-a="08:09" data-b="Pasada a tu equipo"></small></p></div>
+          <div class="nt" style="--x:16%;--y:57%;--mx:7%;--my:80%"><i></i><p>Cliente habitual<small data-a="08:11" data-b="Reserva creada, 09:40"></small></p></div>
+          <div class="nt" style="--x:84%;--y:61%;--mx:93%;--my:92%"><i></i><p>Cliente nuevo<small data-a="08:12" data-b="Primera cita, lunes 9:00"></small></p></div>
           <div class="nt nt--wide" style="--x:8%;--y:73%"><i></i><p>Cliente habitual<small data-a="08:14" data-b="Reserva confirmada"></small></p></div>
           <div class="nt nt--wide" style="--x:92%;--y:77%"><i></i><p>Cliente nuevo<small data-a="08:16" data-b="Horario consultado"></small></p></div>
           <div class="nt nt--wide" style="--x:15%;--y:89%"><i></i><p>Cliente habitual<small data-a="08:17" data-b="Reserva para el viernes"></small></p></div>
@@ -527,7 +542,7 @@
         <!-- data-case-call: the real call recording's file (CETAF), once it is cleared for the web; demo.js puts its
              play button on the diagram's Voz IA node -->
         <div class="panel span-6 start-7" data-case-call="media/cetaf-llamada.mp3">
-            <div class="dg" data-diagram data-dg-still><script type="application/json">{"layout": "lanes", "size": "card", "ground": "none", "alt": "Una llamada entrante llega a Voz IA, que crea, cancela o consulta la reserva en el sistema de despacho de la central.", "input": {"label": "Llamada", "icon": "ui:phone", "sub": "Centralita"}, "core": {"label": "Voz IA", "icon": "ui:bot"}, "lanes": [{"label": "Creada", "icon": "ui:check", "done": true, "sub": "Reserva"}, {"label": "Anulada", "icon": "ui:x", "done": true, "sub": "Reserva"}, {"label": "Consultada", "icon": "ui:search", "done": true, "sub": "Estado"}]}</script></div>
+            <div class="dg" data-diagram data-dg-still><script type="application/json">{"layout": "lanes", "size": "card", "ground": "none", "orient": "h", "alt": "Una llamada entrante llega a Voz IA, que crea, cancela o consulta la reserva en el sistema de despacho de la central.", "input": {"label": "Llamada", "icon": "ui:phone", "sub": "Centralita"}, "core": {"label": "Voz IA", "icon": "ui:bot"}, "lanes": [{"label": "Creada", "icon": "ui:check", "done": true, "sub": "Reserva"}, {"label": "Anulada", "icon": "ui:x", "done": true, "sub": "Reserva"}, {"label": "Consultada", "icon": "ui:search", "done": true, "sub": "Estado"}]}</script></div>
           </div>
         </div>
       </div>

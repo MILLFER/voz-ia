@@ -63,29 +63,16 @@ document.querySelectorAll('[data-call]').forEach((link) => {
   });
 });
 
-// the case's diagram: the real call's play button hangs on its Voz IA node. The diagram draws itself
-// after load and again on resize, so the button goes back whenever the node is a new one.
+// the case's diagram: the real call's play button hangs from the panel itself (outside the diagram, which
+// redraws on resize), centred at its top on a laptop and at its foot on a phone
 const casePanel = document.querySelector('[data-case-call]');
 if (casePanel) {
-  // on a phone the diagram stands upright and the button sits beside the Voz IA node; from 640px it is
-  // centred at the top of the panel
-  const phone = matchMedia('(max-width: 639px)');
-  const place = () => {
-    const core = casePanel.querySelector('.dg-node--core, .dg-node--core-pill');
-    const host = phone.matches ? core : casePanel;
-    if (!host || host.querySelector(':scope > .dg-play')) return;
-    casePanel.querySelectorAll('.dg-play').forEach((b) => b.remove());
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'dg-play';
-    btn.dataset.listen = casePanel.dataset.caseCall;
-    btn.innerHTML = '<svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg>Escucha cómo atiende';
-    btn.classList.toggle('dg-play--panel', !phone.matches);
-    host.append(btn);
-  };
-  phone.addEventListener('change', place);
-  new MutationObserver(place).observe(casePanel, { childList: true, subtree: true });
-  place();
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'dg-play dg-play--panel';
+  btn.dataset.listen = casePanel.dataset.caseCall;
+  btn.innerHTML = '<svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg>Escucha cómo atiende';
+  casePanel.append(btn);
 }
 
 // the floating header tightens once the page leaves the top, slides away while the page scrolls down
