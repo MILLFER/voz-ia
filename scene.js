@@ -37,7 +37,10 @@ if (scene) {
   const MISS = 0.045;                         // how long it rings before it is lost
   const ON = 0.38, B = 0.47, DONE = 0.80, GONE = 0.82;
   const HOLD_AT = [0.05, 0.12, 0.19];
-  const TOTAL = calls.length + 1;
+  // the tally counts only the calls on screen (a phone hides the last four), plus the one on the phone
+  const onScreen = () => calls.filter((el) => getComputedStyle(el).display !== 'none');
+  let shown = new Set(onScreen());
+  let TOTAL = shown.size + 1;
 
   // the calls turn answered nearest the phone first
   const near = calls
@@ -64,6 +67,7 @@ if (scene) {
       el.classList.toggle('is-miss', miss && !done);
       el.classList.toggle('is-ok', done);
       el.classList.toggle('is-gone', p >= GONE + (near.indexOf(i)) * 0.006);
+      if (!shown.has(el)) return;
       if (done) ok++;
       else if (miss) missed++;
       const small = el.querySelector('small');
@@ -117,7 +121,7 @@ if (scene) {
     const update = () => { queued = false; render(Math.round(progress() * 1000) / 1000); };
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
+    addEventListener('resize', () => { shown = new Set(onScreen()); TOTAL = shown.size + 1; last = -1; queue(); });
     update();
     new IntersectionObserver(([e]) => {
       const was = visible;
