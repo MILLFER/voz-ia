@@ -1,6 +1,7 @@
-// The savings simulator: the same formula as Nuberu's own design.
-// Yearly cost the AI takes on = people on the phone x share of their day on calls x share the AI resolves
-// x monthly cost of the role x 12. Recovered calls = monthly calls x share lost today.
+// The benefit simulator. Voz IA takes every call, so the yearly saving = people on the phone x the share of
+// their day the role spends on calls x monthly cost of the role x 12. The share comes from the role:
+// a call-centre agent lives on the phone, a receptionist splits the day, technical staff take calls between
+// other work (the range shown under the saving). Recovered calls = monthly calls x share lost today.
 // Yearly income recovered = recovered calls x average ticket x 12.
 const SECTORS = {
   taxi: { name: 'Radiotaxi', lost: 8, model: '1900', ticket: 15 },
@@ -9,6 +10,13 @@ const SECTORS = {
   taller: { name: 'Taller/Desguace', lost: 25, model: '2200', ticket: 180 },
   seguro: { name: 'Aseguradora', lost: 12, model: '2200', ticket: 250 },
   otro: { name: 'Otro sector', lost: 15, model: '2200', ticket: 50 },
+};
+
+// the role's monthly cost (the chip's value) -> its share of the day on the phone: typical and range, %
+const ROLES = {
+  1900: { name: 'Teleoperador', phone: 100, low: 90, high: 100 },
+  2200: { name: 'Recepción', phone: 60, low: 50, high: 70 },
+  2800: { name: 'Personal técnico', phone: 30, low: 20, high: 40 },
 };
 
 const form = document.getElementById('sim-form');
@@ -21,33 +29,33 @@ if (form) {
   const f = { get: (n) => (form.querySelector(`input[name="${n}"]:checked`) || form.querySelector(`input[name="${n}"]`)).value };
   const render = () => {
     const calls = +f.get('calls'), staff = +f.get('staff'), lost = +f.get('lost');
-    const phone = +f.get('phone'), ia = +f.get('ia'), cost = +f.get('model');
+    const cost = +f.get('model');
+    const role = ROLES[cost] || ROLES[2200];
+    const phone = role.phone;
     const ticket = +f.get('ticket');
     const sector = SECTORS[f.get('sector')] || SECTORS.otro;
-    const year = (share) => staff * (phone / 100) * (share / 100) * cost * 12;
-    const save = year(ia);
-    const fte = staff * (phone / 100) * (ia / 100);
+    const year = (share) => staff * (share / 100) * cost * 12;
+    const save = year(phone);
+    const fte = staff * (phone / 100);
     const rec = (calls * lost) / 100;
     const rev = rec * ticket * 12;
 
     $('o-calls').textContent = num(calls);
     $('o-staff').textContent = num(staff);
     $('o-lost').textContent = `${lost} %`;
-    $('o-phone').textContent = `${phone} %`;
-    $('o-ia').textContent = `${ia} %`;
     $('o-ticket').textContent = `${num(ticket)} €`;
     $('o-rev').textContent = eur(rev);
     $('o-total').textContent = eur(save + rev);
     $('o-save').textContent = eur(save);
-    $('o-range').textContent = `Entre ${eur(year(Math.max(30, ia - 15)))} y ${eur(year(Math.min(90, ia + 15)))}`;
+    $('o-range').textContent = role.low === role.high ? '' : `Entre ${eur(year(role.low))} y ${eur(year(role.high))}`;
     $('o-fte').textContent = num(Math.round(fte * 10) / 10, 1);
     $('o-rec').textContent = num(Math.round(rec));
 
     // the figures the downloadable report (report.js, informe.html) is built from
-    form.dataset.sim = JSON.stringify({ sector: sector.name, calls, staff, lost, phone, ia, cost, ticket,
-      save, low: year(Math.max(30, ia - 15)), high: year(Math.min(90, ia + 15)), fte, rec, rev });
+    form.dataset.sim = JSON.stringify({ sector: sector.name, role: role.name, calls, staff, lost, phone, cost, ticket,
+      save, low: year(role.low), high: year(role.high), fte, rec, rev });
     $('f-sim').value = `${sector.name}; ${num(calls)} llamadas/mes; ${staff} personas; coste ${num(cost)} €/mes; ` +
-      `${lost} % perdidas; ${phone} % jornada al teléfono; ${ia} % resuelve la IA; ahorro ${eur(save)}/año; ` +
+      `${lost} % perdidas; ${role.name}, ${phone} % de la jornada al teléfono; ahorro ${eur(save)}/año; ` +
       `ticket medio ${num(ticket)} €; ingresos recuperados ${eur(rev)}/año`;
   };
 

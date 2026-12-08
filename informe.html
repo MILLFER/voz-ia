@@ -97,7 +97,7 @@
 
       <div class="hero">
         <div class="box box--ink"><p>Beneficio total al año</p><p class="big">${eur(total)}</p><p>Ahorro en atención más los ingresos de las llamadas que hoy se pierden.</p></div>
-        <div class="box"><p>Ahorro en atención al año</p><p class="big">${eur(s.save)}</p><p>Entre ${eur(s.low)} y ${eur(s.high)} según cuántas resuelva.</p></div>
+        <div class="box"><p>Ahorro en atención al año</p><p class="big">${eur(s.save)}</p><p>Entre ${eur(s.low)} y ${eur(s.high)} según el tiempo al teléfono.</p></div>
       </div>
       <div class="tiles">
         <div class="box"><p>Ingresos recuperados al año</p><p class="big">${eur(s.rev)}</p></div>
@@ -111,15 +111,15 @@
         <tr><td>Llamadas al mes</td><td>${fmt(s.calls)}</td></tr>
         <tr><td>Personas al teléfono</td><td>${fmt(s.staff)}</td></tr>
         <tr><td>Coste empresa de cada puesto al mes</td><td>${fmt(s.cost)} €</td></tr>
-        <tr><td>Jornada dedicada al teléfono</td><td>${s.phone} %</td></tr>
+        <tr><td>Quién coge hoy el teléfono</td><td>${esc(s.role || '')}</td></tr>
+        <tr><td>Jornada dedicada al teléfono (según el puesto)</td><td>${s.phone} %</td></tr>
         <tr><td>Llamadas que se pierden hoy</td><td>${s.lost} %</td></tr>
-        <tr><td>Llamadas que resuelve la IA</td><td>${s.ia} %</td></tr>
         <tr><td>Ticket medio por cita o servicio</td><td>${fmt(s.ticket)} €</td></tr>
       </table>
 
       <h2>Cómo se calcula</h2>
       <div class="how">
-        <p><b>Ahorro en atención</b> = personas × jornada al teléfono × llamadas que resuelve la IA × coste del puesto × 12 meses.</p>
+        <p><b>Ahorro en atención</b> = personas × jornada al teléfono del puesto × coste del puesto × 12 meses. Voz IA atiende todas las llamadas.</p>
         <p><b>Llamadas recuperadas</b> = llamadas al mes × llamadas que se pierden hoy.</p>
         <p><b>Ingresos recuperados</b> = llamadas recuperadas × ticket medio × 12 meses.</p>
       </div>
