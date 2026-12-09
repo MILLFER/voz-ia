@@ -191,12 +191,12 @@
   @media (max-width: 1023px) { .sim__lead-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 639px) { .sim__lead-fields { grid-template-columns: minmax(0, 1fr); } .sim__lead-end .btn { width: 100%; justify-content: center; } }
   /* the contact card under the questions, and its meeting dialog */
-  .faq-cta { margin-top: var(--s-4); display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap;
+  .faq-cta { margin-top: var(--s-4); display: grid; justify-items: start; gap: var(--s-5);
     padding: var(--s-6); border-radius: var(--r-lg); background: var(--p-ink); color: var(--p-bg); }
   .faq-cta h3 { margin: 0; font: var(--display-weight) clamp(22px, 1vw + 14px, 28px)/1.2 var(--font-display); letter-spacing: var(--display-tracking); color: inherit; }
   .faq-cta p { margin: var(--s-2) 0 0; color: #b4bec9; }
   .faq-cta__btns { display: flex; gap: var(--s-2); flex-wrap: wrap; }
-  .faq-cta .btn { height: 48px; padding-inline: var(--s-5); justify-content: center; }
+  .faq-cta .btn { height: 52px; min-width: 300px; padding-inline: var(--s-7); justify-content: center; }
   .faq-cta .btn::after { display: none; }
   .faq-cta .btn .wa { width: 18px; height: 18px; margin-right: 8px; fill: #25d366; flex: none; }
   #preguntas .faq-cta .btn--primary { background: #dfecc6; border-color: #dfecc6; color: #1c2b3a; }
@@ -402,7 +402,7 @@
   /* the tab screens and the step panels: one drawn card each, on the lit ground */
   #puesta .panel { --p-h: 260px; }
   /* the three step titles keep two lines of room, so the three panels start on one line */
-  @media (min-width: 640px) { #puesta .card h3 { min-height: 2.6em; min-height: 2lh; } }
+  @media (min-width: 640px) and (max-width: 1279px) { #puesta .card h3 { min-height: 2.6em; min-height: 2lh; } }
   #puesta .stage > .at-rise { --ax: max(20px, 50% - 150px); --ay: 32px; --fit-max: 300px; }
   .d-card .d-card__row + .d-note__line { margin-top: 8px; }
   @media (max-width: 639px) { #puesta .panel { --p-h: 200px; } }
@@ -718,7 +718,7 @@
         </article>
         <article class="card card--row card--open span-4">
           <span class="step-num">3</span>
-          <h3>Desplegamos la atención de llamadas paulatinamente</h3>
+          <h3>Desplegamos la atención de llamadas por fases</h3>
           <div class="panel" role="img" aria-label="El tráfico atendido sube por fases">
             <div class="stage"><div class="at-rise fit"><div class="d-card" aria-hidden="true">
               <div class="d-card__row"><h5>Tráfico atendido</h5><span class="d-chip">Paso 3</span></div>
