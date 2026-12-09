@@ -437,7 +437,10 @@
   /* the figures fit their box whatever they grow to (60 people, 100.000 calls), so nothing widens the page
      while they count; the range line keeps two lines of room so the card never changes height */
   .sim__big { font-size: clamp(28px, 13cqi, 56px) !important; white-space: nowrap; }
-  #o-range { min-height: 2.9em; }
+  #o-range { white-space: nowrap; font-size: clamp(10px, 6cqi, 14px); }
+  /* nothing on the page may widen it sideways (a long figure, a counting number): the page never scrolls
+     or shifts horizontally; clip, not hidden, so the pinned scene keeps working */
+  html, body { overflow-x: clip; }
   @media (max-width: 1023px) { .sim__out { margin-top: var(--s-6); } }
   /* a phone: the controls tighten (rows of 64px instead of 96px), the result follows close under them */
   @media (max-width: 639px) {

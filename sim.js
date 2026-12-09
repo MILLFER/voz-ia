@@ -71,7 +71,7 @@ if (form) {
     count('o-rev', rev, eur);
     count('o-total', save + rev, eur);
     count('o-save', save, eur);
-    $('o-range').textContent = role.low === role.high ? '' : `Entre ${eur(year(role.low))} y ${eur(year(role.high))}`;
+    $('o-range').textContent = role.low === role.high ? '' : `De ${num(Math.round(year(role.low) / 100) * 100)} a ${eur(year(role.high))}`;
     count('o-hours', hours, whole);
     count('o-rec', rec, whole);
 
