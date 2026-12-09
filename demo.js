@@ -51,15 +51,34 @@ document.addEventListener('click', async (e) => {
   }
 });
 
+// "Prueba Voz IA": the demo number comes from <meta name="demo-tel">. A phone dials it. A computer (a mouse
+// that hovers) can't, so the button turns lime and shows the number on hover or focus, and copies it on click.
+const TEL = (document.querySelector('meta[name="demo-tel"]')?.content || '').trim();
+const SOON = 'El número de prueba estará disponible muy pronto. Mientras, descarga tu informe en el simulador.';
+const desk = matchMedia('(hover: hover) and (pointer: fine)');
 document.querySelectorAll('[data-call]').forEach((link) => {
-  const tel = link.dataset.tel.trim();
-  if (tel) {
-    link.href = `tel:${tel}`;
-    return;
-  }
-  link.addEventListener('click', (e) => {
+  const label = link.querySelector('[data-call-label]');
+  const text = label?.textContent;
+  if (TEL) link.href = `tel:${TEL.replace(/[^\d+]/g, '')}`;
+  const show = (on) => {
+    if (!desk.matches || !label) return;
+    link.classList.toggle('is-num', on);
+    label.textContent = on ? (TEL || 'Muy pronto') : text;
+  };
+  link.addEventListener('mouseenter', () => show(true));
+  link.addEventListener('mouseleave', () => show(false));
+  link.addEventListener('focus', () => show(true));
+  link.addEventListener('blur', () => show(false));
+  link.addEventListener('click', async (e) => {
+    if (TEL && !desk.matches) return;   // a phone: the tel: link dials
     e.preventDefault();
-    note(link, 'El número de prueba estará disponible muy pronto. Mientras, descarga tu informe en el simulador.');
+    if (!TEL) { note(link, SOON); return; }
+    try {
+      await navigator.clipboard.writeText(TEL);
+      note(link, `Número copiado: ${TEL}. Llámanos desde tu móvil.`);
+    } catch {
+      note(link, `Llámanos al ${TEL} desde tu móvil.`);
+    }
   });
 });
 
