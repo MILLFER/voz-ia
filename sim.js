@@ -38,7 +38,8 @@ if (form) {
     const sector = SECTORS[f.get('sector')] || SECTORS.otro;
     const year = (share) => staff * (share / 100) * (IA / 100) * cost * 12;
     const save = year(phone);
-    const fte = staff * (phone / 100) * (IA / 100);
+    // hours of phone work Voz IA takes over each month (160 working hours a month per person)
+    const hours = staff * (phone / 100) * (IA / 100) * 160;
     const rec = (calls * lost) / 100;
     const rev = rec * ticket * 12;
 
@@ -51,12 +52,12 @@ if (form) {
     $('o-total').textContent = eur(save + rev);
     $('o-save').textContent = eur(save);
     $('o-range').textContent = role.low === role.high ? '' : `Entre ${eur(year(role.low))} y ${eur(year(role.high))}`;
-    $('o-fte').textContent = num(Math.round(fte * 10) / 10, 1);
+    $('o-hours').textContent = num(Math.round(hours));
     $('o-rec').textContent = num(Math.round(rec));
 
     // the figures the downloadable report (report.js, informe.html) is built from
     form.dataset.sim = JSON.stringify({ sector: sector.name, role: role.name, calls, staff, lost, phone, ia: IA, cost, ticket,
-      save, low: year(role.low), high: year(role.high), fte, rec, rev });
+      save, low: year(role.low), high: year(role.high), hours, rec, rev });
     $('f-sim').value = `${sector.name}; ${calls >= 100000 ? '100.000 o más' : num(calls)} llamadas/mes; ${staff} personas; coste ${num(cost)} €/mes; ` +
       `${lost} % perdidas; ${role.name}, ${phone} % de la jornada al teléfono; la IA resuelve el ${IA} %; ahorro ${eur(save)}/año; ` +
       `ticket medio ${num(ticket)} €; ingresos recuperados ${eur(rev)}/año`;

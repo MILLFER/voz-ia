@@ -102,7 +102,7 @@
       <div class="tiles">
         <div class="box"><p>Ingresos recuperados al año</p><p class="big">${eur(s.rev)}</p></div>
         <div class="box"><p>Llamadas recuperadas al mes</p><p class="big">${fmt(s.rec)}</p></div>
-        <div class="box"><p>Puestos liberados</p><p class="big">${dec(s.fte)}</p></div>
+        <div class="box"><p>Horas de teléfono liberadas al mes</p><p class="big">${fmt(s.hours || 0)}</p></div>
       </div>
 
       <h2>Los datos de tu negocio</h2>
@@ -110,7 +110,7 @@
         <tr><td>Sector</td><td>${esc(s.sector)}</td></tr>
         <tr><td>Llamadas al mes</td><td>${fmt(s.calls)}</td></tr>
         <tr><td>Personas al teléfono</td><td>${fmt(s.staff)}</td></tr>
-        <tr><td>Coste empresa de cada puesto al mes</td><td>${fmt(s.cost)} €</td></tr>
+        <tr><td>Coste empresa medio del puesto al mes</td><td>${fmt(s.cost)} €</td></tr>
         <tr><td>Quién coge hoy el teléfono</td><td>${esc(s.role || '')}</td></tr>
         <tr><td>Jornada dedicada al teléfono (según el puesto)</td><td>${s.phone} %</td></tr>
         <tr><td>Llamadas que se pierden hoy</td><td>${s.lost} %</td></tr>
