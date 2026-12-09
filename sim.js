@@ -42,7 +42,8 @@ if (form) {
     const rec = (calls * lost) / 100;
     const rev = rec * ticket * 12;
 
-    $('o-calls').textContent = num(calls);
+    // the slider ends at 100.000: a busier line is "100.000 o más"
+    $('o-calls').textContent = calls >= 100000 ? '100.000 o más' : num(calls);
     $('o-staff').textContent = num(staff);
     $('o-lost').textContent = `${lost} %`;
     $('o-ticket').textContent = `${num(ticket)} €`;
@@ -56,7 +57,7 @@ if (form) {
     // the figures the downloadable report (report.js, informe.html) is built from
     form.dataset.sim = JSON.stringify({ sector: sector.name, role: role.name, calls, staff, lost, phone, ia: IA, cost, ticket,
       save, low: year(role.low), high: year(role.high), fte, rec, rev });
-    $('f-sim').value = `${sector.name}; ${num(calls)} llamadas/mes; ${staff} personas; coste ${num(cost)} €/mes; ` +
+    $('f-sim').value = `${sector.name}; ${calls >= 100000 ? '100.000 o más' : num(calls)} llamadas/mes; ${staff} personas; coste ${num(cost)} €/mes; ` +
       `${lost} % perdidas; ${role.name}, ${phone} % de la jornada al teléfono; la IA resuelve el ${IA} %; ahorro ${eur(save)}/año; ` +
       `ticket medio ${num(ticket)} €; ingresos recuperados ${eur(rev)}/año`;
   };
