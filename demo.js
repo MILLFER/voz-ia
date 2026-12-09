@@ -52,16 +52,18 @@ document.addEventListener('click', async (e) => {
 });
 
 // "Prueba Voz IA": the demo number comes from <meta name="demo-tel">. A phone dials it. A computer (a mouse
-// that hovers) can't, so the button turns lime and shows the number on hover or focus, and copies it on click.
+// that hovers) can't, so the button turns lime and shows the number: on hover or focus while the pointer is
+// on it, and for good once clicked (the number stays for the visitor to dial from a phone).
 const TEL = (document.querySelector('meta[name="demo-tel"]')?.content || '').trim();
 const SOON = 'El número de prueba estará disponible muy pronto. Mientras, descarga tu informe en el simulador.';
 const desk = matchMedia('(hover: hover) and (pointer: fine)');
 document.querySelectorAll('[data-call]').forEach((link) => {
   const label = link.querySelector('[data-call-label]');
   const text = label?.textContent;
-  if (TEL) link.href = `tel:${TEL.replace(/[^\d+]/g, '')}`;
+  let pinned = false;
+  link.href = TEL ? `tel:${TEL.replace(/[^\d+]/g, '')}` : 'tel:';
   const show = (on) => {
-    if (!desk.matches || !label) return;
+    if (!desk.matches || !label || (pinned && !on)) return;
     link.classList.toggle('is-num', on);
     label.textContent = on ? (TEL || 'Muy pronto') : text;
   };
@@ -69,16 +71,14 @@ document.querySelectorAll('[data-call]').forEach((link) => {
   link.addEventListener('mouseleave', () => show(false));
   link.addEventListener('focus', () => show(true));
   link.addEventListener('blur', () => show(false));
-  link.addEventListener('click', async (e) => {
-    if (TEL && !desk.matches) return;   // a phone: the tel: link dials
-    e.preventDefault();
-    if (!TEL) { note(link, SOON); return; }
-    try {
-      await navigator.clipboard.writeText(TEL);
-      note(link, `Número copiado: ${TEL}. Llámanos desde tu móvil.`);
-    } catch {
-      note(link, `Llámanos al ${TEL} desde tu móvil.`);
+  link.addEventListener('click', (e) => {
+    if (desk.matches) {
+      e.preventDefault();
+      pinned = true;
+      show(true);
+      return;
     }
+    if (!TEL) { e.preventDefault(); note(link, SOON); }   // a phone with a number: the tel: link dials
   });
 });
 
