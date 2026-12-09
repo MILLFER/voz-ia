@@ -27,6 +27,26 @@ if (form) {
   // es-ES leaves four-digit numbers ungrouped (3200); the page groups them all (3.200)
   const num = (v, d = 0) => { const [i, f] = v.toFixed(d).split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (f ? `,${f}` : ''); };
   const eur = (v) => `${num(Math.round(v / 100) * 100)} €`;
+  const whole = (v) => num(Math.round(v));
+
+  // the results count to their new value (450ms, easing out) instead of jumping, so moving a slider
+  // reads as cause and effect; under reduced motion they change at once
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const shown = new Map();
+  const count = (id, to, fmt) => {
+    const el = $(id);
+    const from = shown.has(id) ? shown.get(id) : to;
+    shown.set(id, to);
+    cancelAnimationFrame(el._count);
+    if (reduce.matches || from === to) { el.textContent = fmt(to); return; }
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / 450);
+      el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) el._count = requestAnimationFrame(step);
+    };
+    el._count = requestAnimationFrame(step);
+  };
 
   const f = { get: (n) => (form.querySelector(`input[name="${n}"]:checked`) || form.querySelector(`input[name="${n}"]`)).value };
   const render = () => {
@@ -48,12 +68,12 @@ if (form) {
     $('o-staff').textContent = num(staff);
     $('o-lost').textContent = `${lost} %`;
     $('o-ticket').textContent = `${num(ticket)} €`;
-    $('o-rev').textContent = eur(rev);
-    $('o-total').textContent = eur(save + rev);
-    $('o-save').textContent = eur(save);
+    count('o-rev', rev, eur);
+    count('o-total', save + rev, eur);
+    count('o-save', save, eur);
     $('o-range').textContent = role.low === role.high ? '' : `Entre ${eur(year(role.low))} y ${eur(year(role.high))}`;
-    $('o-hours').textContent = num(Math.round(hours));
-    $('o-rec').textContent = num(Math.round(rec));
+    count('o-hours', hours, whole);
+    count('o-rec', rec, whole);
 
     // the figures the downloadable report (report.js, informe.html) is built from
     form.dataset.sim = JSON.stringify({ sector: sector.name, role: role.name, calls, staff, lost, phone, ia: IA, cost, ticket,

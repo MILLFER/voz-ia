@@ -151,9 +151,6 @@
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
 <!-- page CSS: inside the visuals only (the hero's console, the app frame, the tab screens, the simulator) -->
 <style>
   .d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
@@ -475,7 +472,7 @@
            re-dealt with the UI patterns excluded since the frame holds the console)
      palette: Nuberu's own (start.mjs brand): paper #f4f2ec, navy ink #1c2b3a, slate action, lime on the inverse
      type: Tomorrow + DM Sans + DM Mono (Nuberu's own faces in place of the dealt geist)
-     moments: the hero scene (scene.js, pinned), line-carries-colour on #simulador (the surface band)
+     moments: the hero scene (scene.js, pinned); #simulador stands still on its surface band
      order and spacing set by the client: the simulator second, sections as tall as their content -->
 
 <header class="nav nav--centre">
@@ -570,7 +567,7 @@
   </section>
 
   <!-- SIMULATOR on the surface band: line-carries-colour clears it from the page ground -->
-  <section class="section ground-surface" id="simulador" style="--hm: 2" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="sim-h">
+  <section class="section ground-surface" id="simulador" style="--hm: 2" aria-labelledby="sim-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="sim-h">Calcula tu beneficio con Voz IA. <span class="muted">Optimiza tu atención y evita negocio perdido con una recepcionista virtual.</span></h2>
