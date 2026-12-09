@@ -428,12 +428,16 @@
   .sim__range label { display: flex; justify-content: space-between; gap: var(--s-3); font: 500 var(--t-label)/1.3 var(--font-text); color: var(--ink); }
   .sim__range output { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); }
   .sim__range input { width: 100%; height: 44px; margin: 0; accent-color: var(--p-accent); }
-  .sim__out { border-radius: var(--r-lg); padding: var(--s-5) var(--s-6); display: grid; gap: var(--s-3); align-content: space-between; }
+  .sim__out { border-radius: var(--r-lg); padding: var(--s-5) var(--s-6); display: grid; gap: var(--s-3); align-content: space-between; min-width: 0; container-type: inline-size; }
   .sim__big { font: var(--display-weight) clamp(40px, 3.6vw, 56px)/1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--p-inv-accent); font-variant-numeric: tabular-nums; margin: 0; }
   .sim__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
-  .sim__tile { background: var(--p-inv-surface); border-radius: var(--r-md); padding: var(--s-4); }
+  .sim__tile { background: var(--p-inv-surface); border-radius: var(--r-md); padding: var(--s-4); min-width: 0; container-type: inline-size; }
   .sim__tile p { margin: 0; }
-  .sim__tile .t-stat { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: clamp(24px, 1.2vw + 12px, 32px); white-space: nowrap; }
+  .sim__tile .t-stat { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: clamp(16px, 13.5cqi, 32px); white-space: nowrap; }
+  /* the figures fit their box whatever they grow to (60 people, 100.000 calls), so nothing widens the page
+     while they count; the range line keeps two lines of room so the card never changes height */
+  .sim__big { font-size: clamp(28px, 13cqi, 56px) !important; white-space: nowrap; }
+  #o-range { min-height: 2.9em; }
   @media (max-width: 1023px) { .sim__out { margin-top: var(--s-6); } }
   /* a phone: the controls tighten (rows of 64px instead of 96px), the result follows close under them */
   @media (max-width: 639px) {
@@ -445,7 +449,7 @@
     .sim__range input { height: 30px; }
     .sim__out { padding: var(--s-5); margin-top: var(--s-5); gap: var(--s-3); }
     .sim__tile { padding: var(--s-3); }
-    .sim__tile .t-stat { font-size: 24px; }
+    .sim__tile .t-stat { font-size: clamp(16px, 13.5cqi, 24px); }
     .form.sim__lead { margin-top: var(--s-5); padding-top: var(--s-4); }
   }
 
