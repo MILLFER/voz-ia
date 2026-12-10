@@ -2,25 +2,24 @@
 <html lang="es" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion>
 <head>
 <meta charset="utf-8">
-<!-- the GitHub preview copy: kept out of search so it never competes with the page on Nuberu's domain -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agente de voz con IA para atender llamadas | Nuberu</title>
-<meta name="description" content="Recepcionista virtual con IA que atiende todas tus llamadas 24 h, crea citas y reservas y te ahorra personal. Calcula tu beneficio gratis.">
+<meta name="description" content="Recepción virtual con IA que atiende todas tus llamadas 24 h, crea citas y reservas y te ahorra personal. Calcula tu beneficio gratis.">
 <!-- share card: the absolute URLs point at the GitHub copy; change them to the final domain when it moves -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nuberu">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://millfer.github.io/voz-ia/">
 <meta property="og:title" content="Agente de voz con IA para atender llamadas | Nuberu">
-<meta property="og:description" content="Recepcionista virtual con IA que atiende todas tus llamadas 24 h, crea citas y reservas y te ahorra personal. Calcula tu beneficio gratis.">
+<meta property="og:description" content="Recepción virtual con IA que atiende todas tus llamadas 24 h, crea citas y reservas y te ahorra personal. Calcula tu beneficio gratis.">
 <meta property="og:image" content="https://millfer.github.io/voz-ia/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nuberu Voz IA: un móvil atendiendo varias llamadas a la vez">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agente de voz con IA para atender llamadas | Nuberu">
-<meta name="twitter:description" content="Recepcionista virtual con IA que atiende todas tus llamadas 24 h, crea citas y reservas y te ahorra personal. Calcula tu beneficio gratis.">
+<meta name="twitter:description" content="Recepción virtual con IA que atiende todas tus llamadas 24 h, crea citas y reservas y te ahorra personal. Calcula tu beneficio gratis.">
 <meta name="twitter:image" content="https://millfer.github.io/voz-ia/share.jpg">
 <!-- THE DEMO NUMBER: write it here once (e.g. +34 984 123 456) and every "Prueba Voz IA" button uses it:
      a phone dials it; a computer shows it on hover and copies it on click -->
@@ -51,7 +50,7 @@
   {
    "@type": "Service",
    "name": "Nuberu Voz IA",
-   "serviceType": "Agente de voz con IA y recepcionista virtual",
+   "serviceType": "Agente de voz con IA y recepción virtual",
    "description": "Agente telefónico con IA en castellano que atiende todas las llamadas a la vez, las 24 horas, y crea citas y reservas en el software de gestión del negocio.",
    "provider": {
     "@id": "https://nuberutec.com/#org"
@@ -303,9 +302,9 @@
   [data-case-call] { position: relative; }
   .dg-play.dg-play--panel { top: 24px; bottom: auto; left: 50%; translate: -50% 0; }
   .dg-play.dg-play--panel:hover { translate: -50% -2px; }
-  /* a phone stacks the diagram (call, Voz IA, the three results): the button sits to the left of the node */
+  /* a phone: the button at the top left of the panel, above the call node */
   @media (max-width: 639px) {
-    .dg-play.dg-play--panel { top: auto; bottom: 18px; left: 18px; translate: none; font-size: 12px; gap: 7px; padding: 6px 12px 6px 6px; }
+    .dg-play.dg-play--panel { top: 16px; bottom: auto; left: 16px; translate: none; font-size: 12px; gap: 7px; padding: 6px 12px 6px 6px; }
     [data-case-call] .dg-play svg.play { width: 10px; height: 10px; padding: 6px; }
     .dg-play.dg-play--panel:hover { translate: 0 -2px; }
   }
@@ -465,7 +464,7 @@
   .facts-rows li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
   .facts-rows b { display: block; font-weight: 500; }
   .facts-rows span { color: var(--ink); font-size: var(--t-body); }
-  @media (max-width: 639px) { #caso .panel { --p-h: 280px; background: var(--p-surface); } #caso .dg-cap:not(.dg-cap--in) .dg-cap__l { color: var(--p-ink); } .facts-rows { margin-top: var(--s-4); } .facts-rows li { padding: var(--s-2) 0; } }
+  @media (max-width: 639px) { #caso .panel { --p-h: 310px; background: var(--p-surface); } #caso .dg-cap:not(.dg-cap--in) .dg-cap__l { color: var(--p-ink); } .facts-rows { margin-top: var(--s-4); } .facts-rows li { padding: var(--s-2) 0; } }
 
   /* the report: the simulation the visitor sent, beside the form */
   .form .check { display: flex; gap: var(--s-3); align-items: flex-start; font-size: var(--t-small); line-height: 1.5; }
@@ -526,7 +525,7 @@
       </div>
       <div class="scene__stage span-6 start-7" role="img" aria-label="Un móvil con una llamada en curso mientras alrededor suenan doce llamadas que se pierden; Voz IA se activa, atiende seis a la vez y cada llamada perdida pasa a atendida y gestionada">
         <div class="ph" aria-hidden="true">
-          <img src="media/movil.webp" srcset="media/movil-460.webp 460w, media/movil.webp 689w" sizes="(max-width: 1023px) 50vw, 360px" width="689" height="1350" alt="Móvil con Voz IA, la recepcionista virtual de Nuberu, atendiendo varias llamadas a la vez">
+          <img src="media/movil.webp" srcset="media/movil-460.webp 460w, media/movil.webp 689w" sizes="(max-width: 1023px) 50vw, 360px" width="689" height="1350" alt="Móvil con Voz IA, la recepción virtual de Nuberu, atendiendo varias llamadas a la vez">
           <div class="ph__screen">
             <div class="ph__a">
               <div class="ph__status"><span>08:14</span><span class="ph__dots"><i></i><i></i><i></i></span></div>
@@ -578,7 +577,7 @@
   <section class="section ground-surface" id="simulador" style="--hm: 2" aria-labelledby="sim-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="sim-h">Calcula tu beneficio con Voz IA. <span class="muted">Optimiza tu atención y evita negocio perdido con una recepcionista virtual.</span></h2>
+        <h2 id="sim-h">Calcula tu beneficio con Voz IA. <span class="muted">Optimiza tu atención y evita negocio perdido con una recepción virtual.</span></h2>
       </div>
       <div class="grid sim">
         <div class="sim__in span-7" id="sim-form" role="group" aria-label="Datos de tu negocio">
@@ -693,7 +692,7 @@
         </div>
         <!-- data-case-call: the real call recording's file (CETAF), once it is cleared for the web; demo.js puts its
              play button on the diagram's Voz IA node -->
-        <div class="panel span-6 start-7" data-case-call="media/cetaf-llamada.mp3">
+        <div class="panel span-6 start-7" data-case-call="media/cetaf-llamada.mp3" data-dg-phone="loop">
             <div class="dg" data-diagram data-dg-still><script type="application/json">{"layout": "lanes", "size": "card", "ground": "none", "orient": "h", "alt": "Una llamada entrante llega a Voz IA, que crea, cancela o consulta la reserva en el sistema de despacho de la central.", "input": {"label": "Llamada", "icon": "ui:phone", "sub": "Centralita"}, "core": {"label": "Voz IA", "icon": "ui:bot"}, "lanes": [{"label": "Creada", "icon": "ui:check", "done": true, "sub": "Reserva"}, {"label": "Anulada", "icon": "ui:x", "done": true, "sub": "Reserva"}, {"label": "Consultada", "icon": "ui:search", "done": true, "sub": "Estado"}]}</script></div>
           </div>
         </div>
