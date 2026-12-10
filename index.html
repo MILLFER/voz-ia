@@ -255,6 +255,7 @@
   /* a section heading set as a title line and, under it, its grey line (#simulador, #puesta, #caso) */
   :is(#simulador, #puesta, #caso, #preguntas) .section-head { max-width: none; }
   :is(#simulador, #puesta, #caso, #preguntas) .section-head h2 > .muted { display: block; }
+  .case__stats { display: grid; gap: var(--s-3); }
   .case__stat { display: flex; align-items: baseline; gap: var(--s-3); margin: 0; }
   .case__stat b { font: var(--display-weight) clamp(40px, 3vw + 16px, 56px)/1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); font-variant-numeric: tabular-nums; }
   .case__stat span { color: var(--muted); }
@@ -678,7 +679,10 @@
       <!-- the stat and the diagram start on one line, under the heading -->
       <div class="grid grid--top">
         <div class="span-5">
-          <p class="case__stat"><b>150.000</b><span>llamadas atendidas al mes en 17 ciudades</span></p>
+          <div class="case__stats">
+            <p class="case__stat"><b>150.000</b><span>llamadas atendidas al mes</span></p>
+            <p class="case__stat"><b>17</b><span>ciudades de España</span></p>
+          </div>
           <ul class="facts-rows">
             <li><b>Infraestructura propia</b><span>Servidores en España; la información no sale de Europa.</span></li>
             <li><b>RGPD y Reglamento de IA</b><span>El agente se presenta como IA y firmamos el encargo de tratamiento.</span></li>

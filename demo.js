@@ -62,6 +62,15 @@ document.querySelectorAll('[data-call]').forEach((link) => {
   const text = label?.textContent;
   let pinned = false;
   link.href = TEL ? `tel:${TEL.replace(/[^\d+]/g, '')}` : 'tel:';
+  // the label keeps the width of the longer of its two texts, so the button never changes size
+  if (desk.matches && label) document.fonts.ready.then(() => {
+    label.style.display = 'inline-block';
+    label.style.textAlign = 'center';
+    const w = label.getBoundingClientRect().width;
+    label.textContent = TEL || 'Muy pronto';
+    label.style.minWidth = `${Math.ceil(Math.max(w, label.getBoundingClientRect().width))}px`;
+    label.textContent = link.classList.contains('is-num') ? (TEL || 'Muy pronto') : text;
+  });
   const show = (on) => {
     if (!desk.matches || !label || (pinned && !on)) return;
     link.classList.toggle('is-num', on);
